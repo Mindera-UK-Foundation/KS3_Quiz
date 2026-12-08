@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindera UK Foundation Tech Quiz // Year 9 KS3 Computing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Atkinson Hyperlegible & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp computing/tech icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Atkinson Hyperlegible"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brandBlue: {
+                            DEFAULT: '#0066FF',
+                            hover: '#0052CC',
+                            light: '#EBF3FF',
+                            border: '#B8D4FF',
+                        },
+                        brandOrange: {
+                            DEFAULT: '#FF6000',
+                            hover: '#E05500',
+                            light: '#FFF1E8',
+                            border: '#FFD1B5',
+                        },
+                        dev: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-dev-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-[#0066FF] selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="w-full border-b-2 border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-dev-900/95 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <button onclick="resetToHome()" class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] rounded-xl">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0066FF] to-[#FF6000] flex items-center justify-center text-white shadow-md shadow-[#0066FF]/20 group-hover:scale-105 transition-transform shrink-0">
+                    <i class="fa-solid fa-terminal text-sm"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-base sm:text-xl tracking-tight block leading-tight text-[#0F172A] dark:text-white">Mindera UK Foundation <span class="text-[#FF6000]">Tech Quiz</span></span>
+                    <span class="text-xs font-bold text-[#0066FF] dark:text-[#66A3FF]">Year 9 // KS3 Computing</span>
+                </div>
+            </button>
+
+            <!-- Right Controls: Live Score (visible during quiz) & Theme Toggle -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <div id="header-score-badge" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FFF1E8] dark:bg-[#FF6000]/15 border-2 border-[#FF6000]/40 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white">
+                    <i class="fa-solid fa-bolt text-[#FF6000]"></i>
+                    <span>Score: <span id="live-score" class="text-[#0066FF] dark:text-[#66A3FF]">0</span></span>
+                </div>
+
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-[#0066FF] dark:hover:border-[#0066FF] flex items-center justify-center text-[#0F172A] dark:text-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]">
+                    <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
+        <div class="w-full max-w-3xl">
+
+            <!-- VIEW 1: START / CATEGORY SELECTION SCREEN -->
+            <section id="start-screen" class="bg-white dark:bg-dev-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none p-6 sm:p-10 transition-all">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF1E8] dark:bg-[#FF6000]/15 border border-[#FFD1B5] dark:border-[#FF6000]/40 text-[#993900] dark:text-[#FFB380] text-xs font-bold mb-5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF6000] animate-pulse"></span>
+                    <span id="bank-count-badge">64 KS3 Questions Ready</span>
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3 text-[#0F172A] dark:text-white">
+                    Mindera UK Foundation Tech Quiz
+                </h1>
+                <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+                    Practise your Year 9 computing skills across hardware, networks, online safety, and Python-style programming concepts. Every round gives you 10 randomised questions with shuffled answer choices!
+                </p>
+
+                <!-- Category Filter Grid -->
+                <div class="mb-6">
+                    <label class="block text-xs uppercase tracking-wider text-[#0066FF] dark:text-[#66A3FF] font-bold mb-3">
+                        Select Topic Category
+                    </label>
+                    <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Fixed 10-Question Round Indicator -->
+                <div class="mb-8 p-4 rounded-xl bg-[#EBF3FF] dark:bg-[#0066FF]/15 border-2 border-[#B8D4FF] dark:border-[#0066FF]/40 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="fa-solid fa-shuffle text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white">10-Question Round</div>
+                            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Drawn randomly from <span id="active-pool-count" class="font-bold text-[#0066FF] dark:text-[#66A3FF]">64</span> questions</div>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#FF6000] text-white text-xs sm:text-sm font-bold shadow-sm shrink-0">
+                        10 Qs / Run
+                    </span>
+                </div>
+
+                <!-- Launch Button -->
+                <button id="start-quiz-btn" class="w-full py-4 px-6 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-base sm:text-lg shadow-lg shadow-[#0066FF]/25 flex items-center justify-center gap-3 transition-all active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/40">
+                    <span>Start 10-Question Quiz</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <!-- VIEW 2: ACTIVE QUIZ INTERFACE -->
+            <section id="quiz-screen" class="hidden bg-white dark:bg-dev-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none overflow-hidden">
+                <!-- Progress Bar Header -->
+                <div class="bg-[#F8FAFC] dark:bg-slate-800/70 px-6 sm:px-8 pt-5 pb-5 border-b-2 border-slate-200 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="question-category-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-[#EBF3FF] text-[#0052CC] dark:bg-[#0066FF]/20 dark:text-[#80B3FF] border border-[#B8D4FF] dark:border-[#0066FF]/40">
+                            Category
+                        </span>
+                        <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-bold">
+                            Question <span id="current-q-num" class="text-[#0066FF] dark:text-[#66A3FF] font-bold">1</span> of <span id="total-q-num" class="text-[#0F172A] dark:text-white">10</span>
+                        </span>
+                    </div>
+                    <!-- Visual Progress Track -->
+                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#0066FF] to-[#FF6000] rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Question Body & Options -->
+                <div class="p-6 sm:p-8">
+                    <h2 id="question-text" class="text-xl sm:text-2xl font-bold leading-snug mb-6 text-[#0F172A] dark:text-white">
+                        Loading question...
+                    </h2>
+
+                    <!-- Answer Options Container -->
+                    <div id="options-container" class="space-y-3.5">
+                        <!-- Answer buttons injected here -->
+                    </div>
+
+                    <!-- Instant Technical Feedback Box -->
+                    <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border-2 transition-all">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedback-icon" class="mt-0.5 text-xl"></div>
+                            <div class="flex-1">
+                                <h3 id="feedback-title" class="font-bold text-base sm:text-lg mb-1"></h3>
+                                <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Row -->
+                    <div class="mt-8 pt-5 border-t-2 border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <button onclick="resetToHome()" class="text-sm font-bold text-slate-600 hover:text-[#FF6000] dark:text-slate-400 dark:hover:text-[#FF8533] flex items-center gap-1.5 py-2 px-3 rounded-lg hover:bg-[#FFF1E8] dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6000]">
+                            <i class="fa-solid fa-xmark"></i> Abort
+                        </button>
+
+                        <button id="next-btn" class="hidden py-3.5 px-6 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm sm:text-base shadow-md shadow-[#0066FF]/25 items-center gap-2 transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/40">
+                            <span id="next-btn-text">Next Question</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: FINAL RESULTS & BREAKDOWN SCREEN -->
+            <section id="results-screen" class="hidden bg-white dark:bg-dev-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none p-6 sm:p-10">
+                <div class="text-center max-w-lg mx-auto mb-8">
+                    <div id="result-trophy-wrap" class="w-16 h-16 rounded-2xl bg-[#FFF1E8] dark:bg-[#FF6000]/20 text-[#FF6000] flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-[#FFD1B5] dark:border-[#FF6000]/40">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-[#0F172A] dark:text-white">Round Complete</h2>
+                    <p id="result-rank-message" class="text-slate-700 dark:text-slate-300 text-base sm:text-lg">
+                        Here is your summarised performance breakdown.
+                    </p>
+                </div>
+
+                <!-- Score Summary Cards -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+                    <div class="p-4 rounded-xl bg-[#EBF3FF] dark:bg-[#0066FF]/15 border-2 border-[#B8D4FF] dark:border-[#0066FF]/40 text-center">
+                        <div class="text-xs text-[#0052CC] dark:text-[#80B3FF] font-bold uppercase mb-1">Score</div>
+                        <div id="final-score-fraction" class="text-2xl sm:text-3xl font-bold text-[#0066FF] dark:text-[#66A3FF]">0/10</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border-2 border-slate-200 dark:border-slate-700 text-center">
+                        <div class="text-xs text-slate-600 dark:text-slate-400 font-bold uppercase mb-1">Accuracy</div>
+                        <div id="final-accuracy" class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">0%</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-[#FFF1E8] dark:bg-[#FF6000]/15 border-2 border-[#FFD1B5] dark:border-[#FF6000]/40 text-center">
+                        <div class="text-xs text-[#993900] dark:text-[#FFB380] font-bold uppercase mb-1">Grade</div>
+                        <div id="final-grade" class="text-2xl sm:text-3xl font-bold text-[#FF6000]">A</div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown Section -->
+                <div class="mb-8">
+                    <h3 class="text-xs uppercase tracking-wider text-[#0066FF] dark:text-[#66A3FF] font-bold mb-3">
+                        Topic Breakdown
+                    </h3>
+                    <div id="category-breakdown-list" class="space-y-3">
+                        <!-- Category bars populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Missed Questions Review (if any) -->
+                <div id="review-section" class="mb-8 hidden">
+                    <h3 class="text-xs uppercase tracking-wider text-[#FF6000] font-bold mb-3">
+                        Review Missed Concepts
+                    </h3>
+                    <div id="missed-questions-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                        <!-- Missed items populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Restart Actions -->
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                    <button id="retry-same-btn" class="flex-1 py-3.5 px-5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#0066FF]/20 flex items-center justify-center gap-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/40">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Play Same Category Again</span>
+                    </button>
+                    <button onclick="resetToHome()" class="flex-1 py-3.5 px-5 rounded-xl border-2 border-[#FF6000] text-[#CC4D00] dark:text-[#FF8533] hover:bg-[#FFF1E8] dark:hover:bg-[#FF6000]/15 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF6000]/30">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Change Category / Settings</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Minimal GitHub Pages Friendly Footer -->
+    <footer class="w-full border-t-2 border-slate-200 dark:border-slate-800/80 py-5 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>Mindera UK Foundation Tech Quiz // Ready for GitHub Pages</span>
+            <span>Edit <code class="px-1.5 py-0.5 rounded bg-[#EBF3FF] dark:bg-slate-800 text-[#0052CC] dark:text-[#66A3FF] font-mono text-xs font-bold">QUESTION_BANK</code> in source to add questions</span>
+        </div>
+    </footer>
+
+    <!-- Application Script & Question Bank -->
+    <script>
+        /**
+         * ============================================================================
+         * YEAR 9 (KS3) COMPUTING QUESTION BANK (64 Questions across 4 Core Topics)
+         * ============================================================================
+         * Written in UK English for Key Stage 3 (ages 13–14) students.
+         * Every quiz round draws 10 randomised questions from the selected pool.
+         */
+        const QUESTIONS_PER_ROUND = 10;
+
+        const QUESTION_BANK = [
+            // =========================================================================
+            // 1. HARDWARE & SYSTEMS (16 Questions)
+            // =========================================================================
+            {
+                id: 1,
+                category: "Hardware & Systems",
+                question: "Which component is known as the 'brain' of the computer because it fetches, decodes, and executes instructions?",
+                options: ["CPU (Central Processing Unit)", "Hard Disk Drive (HDD)", "RAM (Random Access Memory)", "Graphics Card (GPU)"],
+                answerIndex: 0,
+                explanation: "The CPU (Central Processing Unit) carries out billions of instructions every second using the fetch–decode–execute cycle."
+            },
+            {
+                id: 2,
+                category: "Hardware & Systems",
+                question: "What happens to the data stored in RAM when you switch off or unplug your computer?",
+                options: [
+                    "It is wiped clean because RAM is volatile memory",
+                    "It stays saved permanently on the motherboard",
+                    "It is automatically copied onto a DVD",
+                    "It moves into the CPU registers forever"
+                ],
+                answerIndex: 0,
+                explanation: "RAM is 'volatile' memory—it temporarily holds open programs and files while power is supplied, but loses its contents when switched off."
+            },
+            {
+                id: 3,
+                category: "Hardware & Systems",
+                question: "Which type of memory is non-volatile and stores the start-up instructions (BIOS/UEFI) needed when a computer first boots up?",
+                options: ["ROM (Read-Only Memory)", "RAM (Random Access Memory)", "CPU Cache", "Virtual Memory"],
+                answerIndex: 0,
+                explanation: "ROM is non-volatile memory that keeps its data even without power, making it ideal for storing essential boot-up instructions."
+            },
+            {
+                id: 4,
+                category: "Hardware & Systems",
+                question: "What does a CPU clock speed of 3.2 GHz mean?",
+                options: [
+                    "The CPU can carry out around 3.2 billion fetch–decode–execute cycles per second",
+                    "The computer has 3.2 gigabytes of hard drive storage",
+                    "The monitor refreshes 3.2 times every minute",
+                    "The battery will last for 3.2 hours"
+                ],
+                answerIndex: 0,
+                explanation: "Clock speed is measured in Hertz (cycles per second). 1 GHz equals 1 billion cycles per second, so 3.2 GHz is 3.2 billion cycles per second."
+            },
+            {
+                id: 5,
+                category: "Hardware & Systems",
+                question: "Which of these is an example of an OUTPUT device?",
+                options: ["3D Printer", "Microphone", "Barcode Scanner", "Webcam"],
+                answerIndex: 0,
+                explanation: "A 3D printer takes digital designs from the computer and outputs a physical object. Microphones, scanners, and webcams all send data into the computer."
+            },
+            {
+                id: 6,
+                category: "Hardware & Systems",
+                question: "Why do modern laptops usually use Solid State Drives (SSDs) instead of traditional Hard Disk Drives (HDDs)?",
+                options: [
+                    "SSDs have no moving parts, making them faster, quieter, and more durable",
+                    "SSDs use spinning magnetic platters",
+                    "HDDs cannot store photos or videos",
+                    "SSDs work without any electricity"
+                ],
+                answerIndex: 0,
+                explanation: "SSDs store data using flash memory chips with zero moving parts, so they boot up much faster and are less likely to break if knocked."
+            },
+            {
+                id: 7,
+                category: "Hardware & Systems",
+                question: "Computers represent all data using binary. What are the only two digits used in binary?",
+                options: ["0 and 1", "1 and 2", "0 and 9", "A and B"],
+                answerIndex: 0,
+                explanation: "Binary is a base-2 number system made up solely of 0s and 1s (bits), matching the 'off' and 'on' electrical switches inside a microchip."
+            },
+            {
+                id: 8,
+                category: "Hardware & Systems",
+                question: "How many bits make up 1 Byte of computer data?",
+                options: ["8 bits", "2 bits", "4 bits", "16 bits"],
+                answerIndex: 0,
+                explanation: "There are 8 bits in 1 Byte (and 4 bits in a nibble)—enough to represent 256 different values, such as a single keyboard character."
+            },
+            {
+                id: 9,
+                category: "Hardware & Systems",
+                question: "Put these data storage units in order from SMALLEST to LARGEST:",
+                options: [
+                    "Bit, Byte, Kilobyte, Megabyte, Gigabyte",
+                    "Byte, Bit, Megabyte, Kilobyte, Gigabyte",
+                    "Kilobyte, Bit, Byte, Gigabyte, Megabyte",
+                    "Bit, Kilobyte, Byte, Megabyte, Gigabyte"
+                ],
+                answerIndex: 0,
+                explanation: "A single bit (0 or 1) is the smallest unit, followed by a Byte (8 bits), Kilobyte (1,000 bytes), Megabyte (1,000 KB), and Gigabyte (1,000 MB)."
+            },
+            {
+                id: 10,
+                category: "Hardware & Systems",
+                question: "What is the denary (normal base-10) value of the 4-bit binary number 0101?",
+                options: ["5", "3", "6", "10"],
+                answerIndex: 0,
+                explanation: "Using the binary place values 8, 4, 2, 1: 0101 has a 1 in the '4' column and a 1 in the '1' column. 4 + 1 = 5!"
+            },
+            {
+                id: 11,
+                category: "Hardware & Systems",
+                question: "What is the denary (normal base-10) value of the 8-bit binary number 00001100?",
+                options: ["12", "6", "24", "10"],
+                answerIndex: 0,
+                explanation: "Looking at the rightmost four columns (8, 4, 2, 1), 00001100 has 1s in the '8' and '4' columns: 8 + 4 = 12."
+            },
+            {
+                id: 12,
+                category: "Hardware & Systems",
+                question: "What is the result of adding the two binary numbers 0011 + 0001?",
+                options: ["0100", "0012", "0020", "0101"],
+                answerIndex: 0,
+                explanation: "In denary, 0011 is 3 and 0001 is 1. 3 + 1 = 4, which is written in binary as 0100 (using binary carry rules: 1 + 1 = 10 in binary)."
+            },
+            {
+                id: 13,
+                category: "Hardware & Systems",
+                question: "How does a computer store text characters such as 'A', 'b', or '?' in binary?",
+                options: [
+                    "By using a character set like ASCII or Unicode that assigns each character a unique binary code",
+                    "By taking a tiny photograph of every letter you type",
+                    "By saving each letter as an MP3 sound clip",
+                    "By converting letters into Roman numerals first"
+                ],
+                answerIndex: 0,
+                explanation: "Character sets like ASCII and Unicode map every letter, number, and symbol to a unique binary number so computers can store and share text."
+            },
+            {
+                id: 14,
+                category: "Hardware & Systems",
+                question: "What is a 'pixel' in a digital bitmap image?",
+                options: [
+                    "The smallest single square of colour that makes up a digital image",
+                    "A cable that connects a monitor to a graphics card",
+                    "A type of antivirus software for photographs",
+                    "The frame rate of a video game"
+                ],
+                answerIndex: 0,
+                explanation: "Bitmap images are grids of tiny dots called pixels ('picture elements'). Each pixel's colour is stored as a binary number."
+            },
+            {
+                id: 15,
+                category: "Hardware & Systems",
+                question: "What happens to a bitmap image if you increase its 'colour depth' (bits per pixel)?",
+                options: [
+                    "More colours can be represented, and the file size increases",
+                    "The image turns completely black and white",
+                    "The file size shrinks to zero bytes",
+                    "The image loses half of its pixels"
+                ],
+                answerIndex: 0,
+                explanation: "Higher colour depth gives each pixel more bits (e.g., 24-bit True Colour allows over 16 million colours), improving quality while increasing file size."
+            },
+            {
+                id: 16,
+                category: "Hardware & Systems",
+                question: "Which type of software manages the computer's hardware, memory, files, and user interface (for example, Windows, macOS, or Linux)?",
+                options: ["Operating System", "Spreadsheet Software", "Web Browser", "Media Player"],
+                answerIndex: 0,
+                explanation: "An Operating System (OS) is essential system software that controls hardware resources and lets users run application programs."
+            },
+
+            // =========================================================================
+            // 2. NETWORKS & THE INTERNET (16 Questions)
+            // =========================================================================
+            {
+                id: 17,
+                category: "Networks & The Internet",
+                question: "What does LAN stand for when describing a network inside a single school or home?",
+                options: ["Local Area Network", "Large Aerial Network", "Linked Access Node", "Long Area Network"],
+                answerIndex: 0,
+                explanation: "A Local Area Network (LAN) connects computers and devices within one site or small geographical area, such as a school or home."
+            },
+            {
+                id: 18,
+                category: "Networks & The Internet",
+                question: "How does a WAN (Wide Area Network) differ from a LAN?",
+                options: [
+                    "A WAN covers a large geographical area, often connecting multiple LANs together",
+                    "A WAN only works inside a single bedroom",
+                    "A WAN cannot use fibre-optic cables",
+                    "A WAN does not allow devices to share data"
+                ],
+                answerIndex: 0,
+                explanation: "Wide Area Networks span cities, countries, or the globe—the Internet is the biggest example of a WAN."
+            },
+            {
+                id: 19,
+                category: "Networks & The Internet",
+                question: "Which network device connects your home LAN to the Internet and directs data packets between networks?",
+                options: ["Router", "Monitor", "Scanner", "Microphone"],
+                answerIndex: 0,
+                explanation: "A router forwards packets of data between your local home network and your Internet Service Provider (ISP)."
+            },
+            {
+                id: 20,
+                category: "Networks & The Internet",
+                question: "Inside a school computer room, what is the role of a network 'switch'?",
+                options: [
+                    "It connects wired devices on a LAN and sends data packets only to the intended device",
+                    "It turns off the electricity to the building at night",
+                    "It converts printed paper into PDF files",
+                    "It acts as a backup battery during a power cut"
+                ],
+                answerIndex: 0,
+                explanation: "A switch reads the destination MAC address on each data packet and forwards it directly to the exact computer on the LAN."
+            },
+            {
+                id: 21,
+                category: "Networks & The Internet",
+                question: "What is the purpose of an IP (Internet Protocol) address on a network?",
+                options: [
+                    "To give every connected device an address so data packets know where to go",
+                    "To measure how bright your computer screen is",
+                    "To block pop-up adverts automatically",
+                    "To increase the size of your hard drive"
+                ],
+                answerIndex: 0,
+                explanation: "Just like a house postal address ensures letters reach your front door, an IP address identifies devices so data reaches the right destination."
+            },
+            {
+                id: 22,
+                category: "Networks & The Internet",
+                question: "How is a MAC address different from an IP address?",
+                options: [
+                    "A MAC address is permanently built into a device's network hardware, whereas an IP address can change when you join different networks",
+                    "Only Apple Mac computers have a MAC address",
+                    "A MAC address is chosen by the user every morning",
+                    "An IP address is printed on the outside of a USB stick"
+                ],
+                answerIndex: 0,
+                explanation: "Every Network Interface Card (NIC) has a unique, permanent Media Access Control (MAC) address assigned at the factory."
+            },
+            {
+                id: 23,
+                category: "Networks & The Internet",
+                question: "What does DNS (Domain Name System) do when you type a web address like 'bbc.co.uk' into your browser?",
+                options: [
+                    "It translates the human-friendly domain name into the website's numerical IP address",
+                    "It scans your computer for viruses before opening the page",
+                    "It translates English web pages into Welsh",
+                    "It compresses all images on the page into ZIP files"
+                ],
+                answerIndex: 0,
+                explanation: "DNS works like the Internet's phonebook, looking up easy-to-remember domain names and returning their matching IP addresses."
+            },
+            {
+                id: 24,
+                category: "Networks & The Internet",
+                question: "What does the extra 'S' in HTTPS stand for when you visit an online shop or banking site?",
+                options: ["Secure", "Speedy", "Simple", "Social"],
+                answerIndex: 0,
+                explanation: "HTTPS (Hypertext Transfer Protocol Secure) encrypts data sent between your web browser and the server so outsiders cannot read it."
+            },
+            {
+                id: 25,
+                category: "Networks & The Internet",
+                question: "Why are large files broken into small 'data packets' before travelling across the Internet?",
+                options: [
+                    "Small packets can travel independently along the fastest routes and be reassembled at the destination",
+                    "Because cables are too narrow for whole words to fit inside",
+                    "To delete half of the file so it arrives sooner",
+                    "Because routers only work on Tuesdays"
+                ],
+                answerIndex: 0,
+                explanation: "Packet switching splits data into numbered chunks; if one route is busy, packets can take another path and reassemble in order at the end."
+            },
+            {
+                id: 26,
+                category: "Networks & The Internet",
+                question: "If a school's Internet connection has 'high bandwidth', what does that mean?",
+                options: [
+                    "More data can be downloaded or streamed at the same time without buffering",
+                    "The Wi-Fi router is physically wider than a desk",
+                    "Computers use twice as much electricity",
+                    "Only one student can log in at a time"
+                ],
+                answerIndex: 0,
+                explanation: "Bandwidth is the maximum amount of data that can travel over a connection per second—like having extra lanes on a motorway."
+            },
+            {
+                id: 27,
+                category: "Networks & The Internet",
+                question: "Which type of network cable transmits data at ultra-high speeds using pulses of light?",
+                options: ["Fibre-optic cable", "Copper telephone wire", "HDMI cable", "Power kettle lead"],
+                answerIndex: 0,
+                explanation: "Fibre-optic cables use pulses of light through thin glass or plastic strands, offering huge bandwidth over long distances without electrical interference."
+            },
+            {
+                id: 28,
+                category: "Networks & The Internet",
+                question: "What is one major advantage of using wired Ethernet cables rather than Wi-Fi for a desktop computer room?",
+                options: [
+                    "Faster, more reliable connection with less interference",
+                    "Students can carry their desktop PCs around the playground",
+                    "Ethernet cables need no switches or routers",
+                    "Wi-Fi cannot connect to the World Wide Web"
+                ],
+                answerIndex: 0,
+                explanation: "Wired Ethernet provides higher speeds, lower latency, and better security because signals aren't broadcast through the air."
+            },
+            {
+                id: 29,
+                category: "Networks & The Internet",
+                question: "In a 'Star' network topology, how are all the computers connected?",
+                options: [
+                    "Each computer connects directly to a central switch or hub",
+                    "All computers are chained together in a single straight line",
+                    "Every computer connects directly to every other computer",
+                    "Computers only connect via satellites in space"
+                ],
+                answerIndex: 0,
+                explanation: "In a star topology, every device has its own cable to a central switch—if one cable breaks, the rest of the network keeps working."
+            },
+            {
+                id: 30,
+                category: "Networks & The Internet",
+                question: "What is the main difference between the Internet and the World Wide Web (WWW)?",
+                options: [
+                    "The Internet is the global network of hardware and cables; the Web is the collection of websites running on it",
+                    "They are two identical names for Google Chrome",
+                    "The Web works without any network connection",
+                    "The Internet only contains text, whereas the Web only contains emails"
+                ],
+                answerIndex: 0,
+                explanation: "The Internet is the physical infrastructure of connected networks worldwide, while the World Wide Web is the service of web pages accessed over it."
+            },
+            {
+                id: 31,
+                category: "Networks & The Internet",
+                question: "What does 'cloud storage' mean when you save your schoolwork to OneDrive or Google Drive?",
+                options: [
+                    "Your files are saved on remote servers accessed over the Internet rather than only on your local device",
+                    "Your files are beamed into rain clouds above your school",
+                    "Your files are stored inside your monitor screen",
+                    "Your files can never be accessed from another computer"
+                ],
+                answerIndex: 0,
+                explanation: "Cloud storage stores data in large remote data centres, allowing you to access and share your work from any device with Internet access."
+            },
+            {
+                id: 32,
+                category: "Networks & The Internet",
+                question: "What does URL stand for?",
+                options: [
+                    "Uniform Resource Locator",
+                    "Universal Router Link",
+                    "United Radio Line",
+                    "User Registration Log"
+                ],
+                answerIndex: 0,
+                explanation: "A URL (Uniform Resource Locator) is the full web address used to locate a specific resource or page on the World Wide Web."
+            },
+
+            // =========================================================================
+            // 3. ONLINE SAFETY & CYBERSECURITY (16 Questions)
+            // =========================================================================
+            {
+                id: 33,
+                category: "Online Safety & Cybersecurity",
+                question: "You receive an urgent email claiming your gaming account will be suspended unless you click a link and enter your password. What is this attack called?",
+                options: ["Phishing", "Defragmenting", "Rendering", "Overclocking"],
+                answerIndex: 0,
+                explanation: "Phishing uses fake emails or messages pretending to be from trusted organisations to trick people into revealing passwords or bank details."
+            },
+            {
+                id: 34,
+                category: "Online Safety & Cybersecurity",
+                question: "What is 'social engineering' in cybersecurity?",
+                options: [
+                    "Manipulating or tricking people into giving away confidential information or security access",
+                    "Building new social media apps in Python",
+                    "Repairing broken fibre-optic cables",
+                    "Designing ergonomic computer chairs"
+                ],
+                answerIndex: 0,
+                explanation: "Social engineering targets human trust rather than technical flaws—for example, impersonating IT support to ask for a user's password."
+            },
+            {
+                id: 35,
+                category: "Online Safety & Cybersecurity",
+                question: "Why is enabling Two-Factor Authentication (2FA) an effective way to protect your online accounts?",
+                options: [
+                    "Even if someone guesses your password, they still need a second verification code from your phone to log in",
+                    "It lets you log in without ever creating a password",
+                    "It makes your Wi-Fi download speed twice as fast",
+                    "It automatically deletes all your browser history"
+                ],
+                answerIndex: 0,
+                explanation: "2FA combines something you know (your password) with something you have (a one-time code on your phone), blocking unauthorised logins."
+            },
+            {
+                id: 36,
+                category: "Online Safety & Cybersecurity",
+                question: "Which of these is the STRONGEST password?",
+                options: ["Purple!Tiger#92Rocket", "password123", "qwerty2026", "football"],
+                answerIndex: 0,
+                explanation: "Strong passwords are long (12+ characters) and combine uppercase and lowercase letters, numbers, and symbols instead of predictable words."
+            },
+            {
+                id: 37,
+                category: "Online Safety & Cybersecurity",
+                question: "What is a 'brute-force attack'?",
+                options: [
+                    "Using automated software to try thousands or millions of password combinations until the right one works",
+                    "Physically hitting a computer tower with a hammer",
+                    "Sending a polite email asking for a password",
+                    "Unplugging a router from the wall socket"
+                ],
+                answerIndex: 0,
+                explanation: "Brute-force attacks rapidly guess passwords using dictionaries and character combinations—which is why long, complex passwords are vital."
+            },
+            {
+                id: 38,
+                category: "Online Safety & Cybersecurity",
+                question: "What type of malware locks or encrypts a victim's files and demands payment to unlock them?",
+                options: ["Ransomware", "Adware", "Firmware", "Shareware"],
+                answerIndex: 0,
+                explanation: "Ransomware scrambles your files and demands a ransom payment—keeping regular offline backups is the best defence."
+            },
+            {
+                id: 39,
+                category: "Online Safety & Cybersecurity",
+                question: "How does a 'Trojan' malware program trick users into installing it?",
+                options: [
+                    "It disguises itself as a legitimate, useful program such as a free game or software update",
+                    "It spreads only through dusty keyboards",
+                    "It flashes a bright red warning banner saying 'I am a virus'",
+                    "It arrives inside a cardboard box in the post"
+                ],
+                answerIndex: 0,
+                explanation: "Named after the wooden horse of Troy, a Trojan hides malicious code inside software that appears harmless or helpful."
+            },
+            {
+                id: 40,
+                category: "Online Safety & Cybersecurity",
+                question: "What does 'spyware' do if it secretly infects a computer or smartphone?",
+                options: [
+                    "It covertly monitors user activity, such as keystrokes or browsing habits, and sends data to an attacker",
+                    "It speeds up the CPU cooling fans",
+                    "It organises your desktop icons alphabetically",
+                    "It blocks all spam emails automatically"
+                ],
+                answerIndex: 0,
+                explanation: "Spyware secretly gathers personal information (like passwords or credit card numbers entered on a keyboard) without the user's knowledge."
+            },
+            {
+                id: 41,
+                category: "Online Safety & Cybersecurity",
+                question: "What is the primary job of a 'firewall' on a home router or school network?",
+                options: [
+                    "To monitor incoming and outgoing network traffic and block unauthorised connections",
+                    "To cool down the computer if it overheats",
+                    "To back up photos to a USB flash drive",
+                    "To charge wireless mice and keyboards"
+                ],
+                answerIndex: 0,
+                explanation: "A firewall acts as a security barrier between a trusted internal network and the untrusted Internet, filtering data packets using security rules."
+            },
+            {
+                id: 42,
+                category: "Online Safety & Cybersecurity",
+                question: "What does 'encryption' do to a message before it is sent across the Internet?",
+                options: [
+                    "Scrambles plaintext into unreadable ciphertext so only someone with the right key can read it",
+                    "Translates the message from English into French",
+                    "Deletes the message before the recipient sees it",
+                    "Changes the text colour to neon green"
+                ],
+                answerIndex: 0,
+                explanation: "Encryption protects confidentiality: even if data is intercepted on a public Wi-Fi network, it looks like random characters without the decryption key."
+            },
+            {
+                id: 43,
+                category: "Online Safety & Cybersecurity",
+                question: "In a simple Caesar cipher with a shift of +1, how would the word 'CAT' be encrypted?",
+                options: ["DBU", "BZS", "TAC", "CAT"],
+                answerIndex: 0,
+                explanation: "Shifting each letter forward by 1 place in the alphabet turns C → D, A → B, and T → U, giving 'DBU'."
+            },
+            {
+                id: 44,
+                category: "Online Safety & Cybersecurity",
+                question: "What is your 'digital footprint'?",
+                options: [
+                    "The trail of data, posts, comments, and activity you leave behind whenever you use the Internet",
+                    "The mark left by a laptop on a wooden desk",
+                    "A fingerprint scanner used to unlock a tablet",
+                    "The total capacity of your smartphone's storage"
+                ],
+                answerIndex: 0,
+                explanation: "Everything you post, like, or search online contributes to your digital footprint, which can be seen by future employers or universities."
+            },
+            {
+                id: 45,
+                category: "Online Safety & Cybersecurity",
+                question: "Why should you check the privacy settings on your social media accounts?",
+                options: [
+                    "To control who can view your personal posts, photos, and location information",
+                    "To increase your mobile phone's battery capacity",
+                    "To turn off Wi-Fi on nearby devices",
+                    "To make videos load in 8K resolution"
+                ],
+                answerIndex: 0,
+                explanation: "Setting accounts to private and limiting location sharing helps protect your personal safety and prevents strangers from gathering your details."
+            },
+            {
+                id: 46,
+                category: "Online Safety & Cybersecurity",
+                question: "Under UK Copyright law, can you freely copy any image you find on a search engine and publish it as your own?",
+                options: [
+                    "No—most images are protected by copyright unless the creator has given permission or used a Creative Commons licence",
+                    "Yes, anything found on the Internet belongs to everyone automatically",
+                    "Yes, as long as you resize the image slightly",
+                    "No, images can never be downloaded from the web"
+                ],
+                answerIndex: 0,
+                explanation: "Creators automatically own copyright over their original work. Always look for Creative Commons licences or ask permission before reusing media."
+            },
+            {
+                id: 47,
+                category: "Online Safety & Cybersecurity",
+                question: "What is the safest way to verify whether a shocking story on social media is 'fake news' (misinformation)?",
+                options: [
+                    "Cross-check the story across several reputable, established news sources and check the date and author",
+                    "Share it immediately with all your friends before checking",
+                    "Believe it if it has lots of exclamation marks and capital letters",
+                    "Only trust stories written in Comic Sans font"
+                ],
+                answerIndex: 0,
+                explanation: "Checking multiple reliable sources, examining the website's URL, and looking for evidence helps you spot misinformation and manipulated media."
+            },
+            {
+                id: 48,
+                category: "Online Safety & Cybersecurity",
+                question: "Why is it important to keep your operating system and apps regularly updated?",
+                options: [
+                    "Updates often include vital security patches that fix newly discovered vulnerabilities",
+                    "Updates turn a laptop into a desktop computer",
+                    "Updates permanently erase all your saved homework",
+                    "Updates stop your monitor from using electricity"
+                ],
+                answerIndex: 0,
+                explanation: "Software updates patch security loopholes that hackers might otherwise exploit to install malware."
+            },
+
+            // =========================================================================
+            // 4. PROGRAMMING & CS (16 Questions)
+            // =========================================================================
+            {
+                id: 49,
+                category: "Programming & CS",
+                question: "What is an 'algorithm' in Computer Science?",
+                options: [
+                    "A clear, step-by-step set of instructions designed to solve a problem or complete a task",
+                    "A brand of high-speed gaming keyboard",
+                    "A virus that spreads through USB flash drives",
+                    "A broken line of code that crashes a program"
+                ],
+                answerIndex: 0,
+                explanation: "An algorithm is a precise step-by-step plan—like a recipe—that can be followed to solve a problem."
+            },
+            {
+                id: 50,
+                category: "Programming & CS",
+                question: "In computational thinking, what does 'decomposition' mean?",
+                options: [
+                    "Breaking a large, complex problem down into smaller, easier-to-manage sub-problems",
+                    "Deleting old Python files from your hard drive",
+                    "Combining ten different programs into one giant file",
+                    "Turning off the computer when a bug appears"
+                ],
+                answerIndex: 0,
+                explanation: "Decomposition makes big projects manageable—for example, splitting a game into movement, scoring, enemies, and sound effects."
+            },
+            {
+                id: 51,
+                category: "Programming & CS",
+                question: "In computational thinking, what is 'abstraction'?",
+                options: [
+                    "Removing unnecessary details so you can focus only on the important information needed to solve a problem",
+                    "Painting colourful artwork using a graphics tablet",
+                    "Writing every single line of code twice",
+                    "Converting binary numbers into hexadecimal"
+                ],
+                answerIndex: 0,
+                explanation: "Abstraction hides unnecessary complexity—just like the London Underground map shows station connections clearly without every twist and turn of the streets above."
+            },
+            {
+                id: 52,
+                category: "Programming & CS",
+                question: "In a standard flowchart, which shape is used to represent a DECISION (such as a Yes/No question)?",
+                options: ["Diamond", "Oval", "Rectangle", "Circle"],
+                answerIndex: 0,
+                explanation: "Flowcharts use ovals for Start/Stop, rectangles for processes, parallelograms for Input/Output, and diamonds for decisions."
+            },
+            {
+                id: 53,
+                category: "Programming & CS",
+                question: "In programming, what is a 'variable'?",
+                options: [
+                    "A named location in memory used to store a value that can change while a program runs",
+                    "A screen cable that connects to a classroom projector",
+                    "A syntax mistake that stops Python from running",
+                    "A power switch on the back of a PC"
+                ],
+                answerIndex: 0,
+                explanation: "Variables act like labelled boxes in memory (such as `score = 0`) that store data your program can read and update."
+            },
+            {
+                id: 54,
+                category: "Programming & CS",
+                question: "How is a 'constant' different from a variable in a program?",
+                options: [
+                    "A constant's value is set once and stays fixed throughout the program, whereas a variable's value can change",
+                    "A constant can only store negative numbers",
+                    "A variable is written in English, while a constant is written in French",
+                    "Constants are deleted before the program starts"
+                ],
+                answerIndex: 0,
+                explanation: "Constants are used for fixed values that shouldn't accidentally change while the program runs, such as `PI = 3.14159` or `MAX_LIVES = 3`."
+            },
+            {
+                id: 55,
+                category: "Programming & CS",
+                question: "Which data type is best for storing whether a player has unlocked a secret level (`True` or `False`)?",
+                options: ["Boolean", "String", "Integer", "Float"],
+                answerIndex: 0,
+                explanation: "A Boolean data type only holds one of two values: `True` or `False`."
+            },
+            {
+                id: 56,
+                category: "Programming & CS",
+                question: "Which data type would you use in Python to store a user's postcode, such as `'PE28 4AB'`?",
+                options: ["String", "Integer", "Boolean", "Float"],
+                answerIndex: 0,
+                explanation: "A String stores a sequence of text characters—including letters, spaces, and digits—enclosed in quotation marks."
+            },
+            {
+                id: 57,
+                category: "Programming & CS",
+                question: "Which data type represents a whole number without a decimal point, such as `42` or `-7`?",
+                options: ["Integer", "Float (Real)", "String", "Boolean"],
+                answerIndex: 0,
+                explanation: "Integers are whole numbers, whereas numbers with a decimal point (like `3.5`) are stored as floats (real numbers)."
+            },
+            {
+                id: 58,
+                category: "Programming & CS",
+                question: "What are the three fundamental programming constructs used to control the flow of a program?",
+                options: [
+                    "Sequence, Selection, and Iteration",
+                    "Input, Monitor, and Printer",
+                    "Hardware, Software, and Firmware",
+                    "Keyboard, Mouse, and Trackpad"
+                ],
+                answerIndex: 0,
+                explanation: "All structured programs are built from Sequence (running instructions in order), Selection (making decisions), and Iteration (repeating instructions)."
+            },
+            {
+                id: 59,
+                category: "Programming & CS",
+                question: "In Python, what do `if`, `elif`, and `else` statements control?",
+                options: [
+                    "Selection (choosing which block of code runs based on a condition)",
+                    "Iteration (repeating the same code 50 times)",
+                    "Shutting down the computer's power supply",
+                    "Changing the brightness of the monitor"
+                ],
+                answerIndex: 0,
+                explanation: "Selection allows a program to branch down different paths depending on whether a condition evaluates to `True` or `False`."
+            },
+            {
+                id: 60,
+                category: "Programming & CS",
+                question: "When would a programmer choose a `for` loop instead of a `while` loop?",
+                options: [
+                    "When they already know the exact number of times the loop should repeat (count-controlled)",
+                    "When they never want the code inside the loop to run",
+                    "When they want to turn off the keyboard",
+                    "When they are only checking one `if` condition"
+                ],
+                answerIndex: 0,
+                explanation: "A `for` loop is count-controlled (e.g., repeating 10 times), whereas a `while` loop is condition-controlled (repeating until a condition changes)."
+            },
+            {
+                id: 61,
+                category: "Programming & CS",
+                question: "In Python, if a list is defined as `colours = ['red', 'blue', 'green']`, what does `colours[0]` return?",
+                options: ["'red'", "'blue'", "'green'", "An error"],
+                answerIndex: 0,
+                explanation: "Python lists (arrays) use zero-based indexing, so index `0` refers to the very first item in the list: `'red'`."
+            },
+            {
+                id: 62,
+                category: "Programming & CS",
+                question: "For an `AND` logic gate with two inputs (A and B), when is the output `1` (True)?",
+                options: [
+                    "Only when BOTH input A and input B are 1",
+                    "Whenever at least one input is 1",
+                    "Only when both inputs are 0",
+                    "Never—an AND gate always outputs 0"
+                ],
+                answerIndex: 0,
+                explanation: "An AND gate requires all inputs to be `1` (True) to output `1`; if either input is `0`, the output is `0`."
+            },
+            {
+                id: 63,
+                category: "Programming & CS",
+                question: "You forget a closing bracket `)` in your Python code and the program refuses to run. What kind of error is this?",
+                options: ["Syntax error", "Logic error", "Hardware fault", "Wi-Fi drop"],
+                answerIndex: 0,
+                explanation: "A syntax error occurs when code breaks the grammar or punctuation rules of the programming language, such as missing brackets or colons."
+            },
+            {
+                id: 64,
+                category: "Programming & CS",
+                question: "Your Python program runs without crashing, but it uses `+` instead of `*` when calculating the area of a rectangle, giving the wrong answer. What type of error is this?",
+                options: ["Logic error", "Syntax error", "Power failure", "Printer error"],
+                answerIndex: 0,
+                explanation: "A logic error happens when code is grammatically valid and runs without crashing, but produces an unintended or incorrect result."
+            }
+        ];
+
+        /**
+         * Category Metadata for UI rendering
+         */
+        const CATEGORIES = [
+            { id: "All", label: "All Topics", icon: "fa-layer-group", desc: "Full Year 9 mix" },
+            { id: "Hardware & Systems", label: "Hardware & Systems", icon: "fa-microchip", desc: "CPU, RAM, Storage & Binary" },
+            { id: "Networks & The Internet", label: "Networks & Internet", icon: "fa-network-wired", desc: "LAN, WAN, Routers & DNS" },
+            { id: "Online Safety & Cybersecurity", label: "Online Safety", icon: "fa-shield-halved", desc: "Phishing, 2FA & Encryption" },
+            { id: "Programming & CS", label: "Programming", icon: "fa-code", desc: "Algorithms, Loops & Logic" }
+        ];
+
+        /**
+         * Application State
+         */
+        let state = {
+            selectedCategory: "All",
+            activeQuestions: [],
+            currentIndex: 0,
+            score: 0,
+            answeredCurrent: false,
+            userHistory: [] // tracks { question, selectedText, correctText, isCorrect }
+        };
+
+        // DOM References
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultsScreen = document.getElementById("results-screen");
+        const headerScoreBadge = document.getElementById("header-score-badge");
+        const liveScoreEl = document.getElementById("live-score");
+
+        /**
+         * Initialize Theme (defaults to crisp high-contrast light mode unless user toggled dark)
+         */
+        function initTheme() {
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById("theme-icon");
+            const savedTheme = localStorage.getItem("mindera-techquiz-theme");
+
+            const applyTheme = (isDark) => {
+                if (isDark) {
+                    htmlEl.classList.add("dark");
+                    themeIcon.className = "fa-solid fa-sun text-[#FF6000]";
+                } else {
+                    htmlEl.classList.remove("dark");
+                    themeIcon.className = "fa-solid fa-moon text-[#0066FF]";
+                }
+            };
+
+            applyTheme(savedTheme === "dark");
+
+            document.getElementById("theme-toggle").addEventListener("click", () => {
+                const willBeDark = !htmlEl.classList.contains("dark");
+                applyTheme(willBeDark);
+                localStorage.setItem("mindera-techquiz-theme", willBeDark ? "dark" : "light");
+            });
+        }
+// ... existing code ... -->
