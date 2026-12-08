@@ -1050,4 +1050,406 @@
                 localStorage.setItem("mindera-techquiz-theme", willBeDark ? "dark" : "light");
             });
         }
-// ... existing code ... -->
+
+        /**
+         * Fisher-Yates Shuffle Utility
+         */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /**
+         * Render Category Selection Cards on Start Screen
+         */
+        function renderCategoryCards() {
+            const grid = document.getElementById("category-grid");
+            const bankBadge = document.getElementById("bank-count-badge");
+            if (bankBadge) {
+                bankBadge.textContent = `${QUESTION_BANK.length} KS3 Questions Ready`;
+            }
+
+            grid.innerHTML = "";
+
+            CATEGORIES.forEach((cat) => {
+                const count = cat.id === "All"
+                    ? QUESTION_BANK.length
+                    : QUESTION_BANK.filter((q) => q.category === cat.id).length;
+
+                const isSelected = state.selectedCategory === cat.id;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `p-4 rounded-xl border-2 text-left transition-all flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] ${
+                    isSelected
+                        ? "border-[#0066FF] bg-[#EBF3FF] dark:bg-[#0066FF]/20 ring-2 ring-[#0066FF]/25"
+                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 hover:border-[#0066FF]/60 dark:hover:border-slate-600"
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full mb-2">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center ${
+                            isSelected
+                                ? "bg-[#0066FF] text-white"
+                                : "bg-[#FFF1E8] dark:bg-slate-800 text-[#FF6000]"
+                        }">
+                            <i class="fa-solid ${cat.icon} text-sm"></i>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                            isSelected
+                                ? "bg-[#FF6000] text-white"
+                                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                        }">${count} Qs</span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm sm:text-base text-[#0F172A] dark:text-white">${cat.label}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${cat.desc}</div>
+                    </div>
+                `;
+
+                btn.addEventListener("click", () => {
+                    state.selectedCategory = cat.id;
+                    renderCategoryCards();
+                    updateActivePoolCount();
+                });
+
+                grid.appendChild(btn);
+            });
+        }
+
+        /**
+         * Update Pool Counter on Start Screen
+         */
+        function updateActivePoolCount() {
+            const pool = state.selectedCategory === "All"
+                ? QUESTION_BANK
+                : QUESTION_BANK.filter((q) => q.category === state.selectedCategory);
+            const poolCountEl = document.getElementById("active-pool-count");
+            if (poolCountEl) {
+                poolCountEl.textContent = pool.length;
+            }
+        }
+
+        /**
+         * Start a New 10-Question Quiz Round
+         */
+        function startQuiz() {
+            const pool = state.selectedCategory === "All"
+                ? QUESTION_BANK
+                : QUESTION_BANK.filter((q) => q.category === state.selectedCategory);
+
+            const shuffledPool = shuffleArray(pool);
+            const limit = Math.min(QUESTIONS_PER_ROUND, shuffledPool.length);
+
+            // Shuffle answer options per question while preserving the correct answer text
+            state.activeQuestions = shuffledPool.slice(0, limit).map((q) => {
+                const correctText = q.options[q.answerIndex];
+                const shuffledOptions = shuffleArray(q.options);
+                return {
+                    ...q,
+                    shuffledOptions,
+                    correctOptionIndex: shuffledOptions.indexOf(correctText),
+                    correctText
+                };
+            });
+
+            state.currentIndex = 0;
+            state.score = 0;
+            state.answeredCurrent = false;
+            state.userHistory = [];
+
+            // Switch views
+            startScreen.classList.add("hidden");
+            resultsScreen.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+            headerScoreBadge.classList.remove("hidden");
+            headerScoreBadge.classList.add("flex");
+            liveScoreEl.textContent = "0";
+
+            renderQuestion();
+        }
+
+        /**
+         * Render Current Question & Options
+         */
+        function renderQuestion() {
+            const q = state.activeQuestions[state.currentIndex];
+            const total = state.activeQuestions.length;
+            state.answeredCurrent = false;
+
+            // Update header & progress bar
+            document.getElementById("question-category-badge").textContent = q.category;
+            document.getElementById("current-q-num").textContent = state.currentIndex + 1;
+            document.getElementById("total-q-num").textContent = total;
+            document.getElementById("progress-bar").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+            // Render question prompt
+            document.getElementById("question-text").textContent = q.question;
+
+            // Hide feedback & next button
+            const feedbackBox = document.getElementById("feedback-box");
+            feedbackBox.classList.add("hidden");
+            const nextBtn = document.getElementById("next-btn");
+            nextBtn.classList.add("hidden");
+            nextBtn.classList.remove("inline-flex");
+
+            // Render option buttons
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.shuffledOptions.forEach((optionText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "option-btn w-full p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800/50 hover:border-[#0066FF] dark:hover:border-[#0066FF] hover:bg-[#EBF3FF]/60 dark:hover:bg-[#0066FF]/15 text-left flex items-center gap-3.5 transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]";
+
+                btn.innerHTML = `
+                    <span class="option-letter w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 group-hover:border-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center text-sm font-bold text-[#0F172A] dark:text-slate-200 shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-slate-100 leading-snug flex-1">
+                        ${escapeHTML(optionText)}
+                    </span>
+                    <span class="option-status-icon text-lg shrink-0"></span>
+                `;
+
+                btn.addEventListener("click", () => handleAnswerSelection(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Handle User Selecting an Answer
+         */
+        function handleAnswerSelection(selectedIndex) {
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+
+            const q = state.activeQuestions[state.currentIndex];
+            const isCorrect = selectedIndex === q.correctOptionIndex;
+
+            if (isCorrect) {
+                state.score++;
+                liveScoreEl.textContent = state.score;
+            }
+
+            state.userHistory.push({
+                question: q.question,
+                category: q.category,
+                selectedText: q.shuffledOptions[selectedIndex],
+                correctText: q.correctText,
+                explanation: q.explanation,
+                isCorrect
+            });
+
+            // Style option buttons to lock & reveal answer
+            const optionButtons = document.querySelectorAll(".option-btn");
+            optionButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove("hover:border-[#0066FF]", "dark:hover:border-[#0066FF]", "hover:bg-[#EBF3FF]/60", "dark:hover:bg-[#0066FF]/15", "group");
+
+                const letterBadge = btn.querySelector(".option-letter");
+                const statusIcon = btn.querySelector(".option-status-icon");
+
+                if (idx === q.correctOptionIndex) {
+                    btn.className = "option-btn w-full p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-left flex items-center gap-3.5 transition-all";
+                    letterBadge.className = "option-letter w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shrink-0";
+                    statusIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = "option-btn w-full p-4 rounded-xl border-2 border-rose-600 bg-rose-50 dark:bg-rose-950/50 text-left flex items-center gap-3.5 transition-all";
+                    letterBadge.className = "option-letter w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center text-sm font-bold shrink-0";
+                    statusIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i>';
+                } else {
+                    btn.classList.add("opacity-50");
+                }
+            });
+
+            // Populate & Show Feedback Box
+            const feedbackBox = document.getElementById("feedback-box");
+            const feedbackIcon = document.getElementById("feedback-icon");
+            const feedbackTitle = document.getElementById("feedback-title");
+            const feedbackExplanation = document.getElementById("feedback-explanation");
+
+            feedbackBox.classList.remove("hidden");
+            if (isCorrect) {
+                feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>';
+                feedbackTitle.textContent = "Correct!";
+            } else {
+                feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400"></i>';
+                feedbackTitle.textContent = `Not quite — Correct answer: ${q.correctText}`;
+            }
+            feedbackExplanation.textContent = q.explanation;
+
+            // Show Next / Results Button
+            const nextBtn = document.getElementById("next-btn");
+            const nextBtnText = document.getElementById("next-btn-text");
+            const isLast = state.currentIndex === state.activeQuestions.length - 1;
+            nextBtnText.textContent = isLast ? "View Final Results" : "Next Question";
+            nextBtn.classList.remove("hidden");
+            nextBtn.classList.add("inline-flex");
+        }
+
+        /**
+         * Advance to Next Question or Show Results
+         */
+        function handleNextStep() {
+            if (state.currentIndex < state.activeQuestions.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * Render Final Diagnostic Results Screen
+         */
+        function showResults() {
+            quizScreen.classList.add("hidden");
+            resultsScreen.classList.remove("hidden");
+
+            const total = state.activeQuestions.length;
+            const accuracy = Math.round((state.score / total) * 100);
+
+            document.getElementById("final-score-fraction").textContent = `${state.score}/${total}`;
+            document.getElementById("final-accuracy").textContent = `${accuracy}%`;
+
+            // Determine Rank & Grade
+            let grade = "C";
+            let rankMsg = "Good effort! Review the topics below and try another 10-question round.";
+            if (accuracy >= 90) {
+                grade = "A*";
+                rankMsg = "Outstanding! You have mastered these Year 9 Computer Science concepts.";
+            } else if (accuracy >= 75) {
+                grade = "A";
+                rankMsg = "Brilliant work! Strong computing knowledge across the board.";
+            } else if (accuracy >= 60) {
+                grade = "B";
+                rankMsg = "Well done! A solid score with just a few areas left to polish.";
+            }
+            document.getElementById("final-grade").textContent = grade;
+            document.getElementById("result-rank-message").textContent = rankMsg;
+
+            // Build Category Breakdown
+            const catMap = {};
+            state.userHistory.forEach((item) => {
+                if (!catMap[item.category]) {
+                    catMap[item.category] = { correct: 0, total: 0 };
+                }
+                catMap[item.category].total++;
+                if (item.isCorrect) catMap[item.category].correct++;
+            });
+
+            const breakdownList = document.getElementById("category-breakdown-list");
+            breakdownList.innerHTML = "";
+            Object.entries(catMap).forEach(([catName, stats]) => {
+                const pct = Math.round((stats.correct / stats.total) * 100);
+                const row = document.createElement("div");
+                row.className = "p-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-800";
+                row.innerHTML = `
+                    <div class="flex justify-between text-sm font-bold mb-2">
+                        <span class="text-[#0F172A] dark:text-slate-100">${catName}</span>
+                        <span class="text-[#0066FF] dark:text-[#66A3FF]">${stats.correct}/${stats.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-[#0066FF] to-[#FF6000] rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                breakdownList.appendChild(row);
+            });
+
+            // Build Missed Questions Review
+            const missed = state.userHistory.filter((h) => !h.isCorrect);
+            const reviewSection = document.getElementById("review-section");
+            const missedList = document.getElementById("missed-questions-list");
+
+            if (missed.length > 0) {
+                reviewSection.classList.remove("hidden");
+                missedList.innerHTML = "";
+                missed.forEach((item) => {
+                    const card = document.createElement("div");
+                    card.className = "p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border-2 border-rose-200 dark:border-rose-900/50 text-sm";
+                    card.innerHTML = `
+                        <div class="font-bold text-[#0F172A] dark:text-slate-100 mb-1.5">${escapeHTML(item.question)}</div>
+                        <div class="text-xs sm:text-sm text-rose-700 dark:text-rose-400 font-bold mb-1">Your answer: ${escapeHTML(item.selectedText)}</div>
+                        <div class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 font-bold mb-1.5">Correct answer: ${escapeHTML(item.correctText)}</div>
+                        <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHTML(item.explanation)}</div>
+                    `;
+                    missedList.appendChild(card);
+                });
+            } else {
+                reviewSection.classList.add("hidden");
+            }
+        }
+
+        /**
+         * Return to Home / Category Configuration Screen
+         */
+        function resetToHome() {
+            quizScreen.classList.add("hidden");
+            resultsScreen.classList.add("hidden");
+            startScreen.classList.remove("hidden");
+            headerScoreBadge.classList.add("hidden");
+            headerScoreBadge.classList.remove("flex");
+        }
+
+        /**
+         * Escape HTML characters in option strings (so tags/symbols render safely)
+         */
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /**
+         * Keyboard Shortcuts (1-4 or A-D to answer, Enter/Space to advance or start)
+         */
+        document.addEventListener("keydown", (e) => {
+            if (!startScreen.classList.contains("hidden")) {
+                if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") {
+                    e.preventDefault();
+                    startQuiz();
+                }
+                return;
+            }
+
+            if (quizScreen.classList.contains("hidden")) return;
+
+            const key = e.key.toUpperCase();
+            const keyMap = { "1": 0, "A": 0, "2": 1, "B": 1, "3": 2, "C": 2, "4": 3, "D": 3 };
+
+            if (!state.answeredCurrent && key in keyMap) {
+                const idx = keyMap[key];
+                const q = state.activeQuestions[state.currentIndex];
+                if (idx < q.shuffledOptions.length) {
+                    handleAnswerSelection(idx);
+                }
+            } else if (state.answeredCurrent && (e.key === "Enter" || e.key === " ")) {
+                e.preventDefault();
+                handleNextStep();
+            }
+        });
+
+        // Bootstrap App
+        document.addEventListener("DOMContentLoaded", () => {
+            initTheme();
+            renderCategoryCards();
+            updateActivePoolCount();
+
+            document.getElementById("start-quiz-btn").addEventListener("click", startQuiz);
+            document.getElementById("next-btn").addEventListener("click", handleNextStep);
+            document.getElementById("retry-same-btn").addEventListener("click", startQuiz);
+        });
+    </script>
+</body>
+</html>
