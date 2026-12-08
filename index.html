@@ -1,1455 +1,2221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindera UK Foundation Tech Quiz // Year 9 KS3 Computing</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Atkinson Hyperlegible & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for crisp computing/tech icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Atkinson Hyperlegible"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        brandBlue: {
-                            DEFAULT: '#0066FF',
-                            hover: '#0052CC',
-                            light: '#EBF3FF',
-                            border: '#B8D4FF',
-                        },
-                        brandOrange: {
-                            DEFAULT: '#FF6000',
-                            hover: '#E05500',
-                            light: '#FFF1E8',
-                            border: '#FFD1B5',
-                        },
-                        dev: {
-                            950: '#090d16',
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindera UK Foundation Tech Quiz — Year 9 KS3 Computer Science</title>
+  <meta name="description" content="Interactive 10-question Year 9 (KS3) Computer Science quiz for Mindera UK Foundation with UK English and instant explanations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-elevated: #EFF6FF;
+      --border-subtle: #CBD5E1;
+      --border-strong: #94A3B8;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+
+      /* Brand Colours: #0066FF & #FF6000 */
+      --brand-blue: #0066FF;
+      --brand-blue-hover: #0052CC;
+      --brand-blue-soft: rgba(0, 102, 255, 0.10);
+      --brand-blue-border: rgba(0, 102, 255, 0.35);
+
+      --brand-orange: #FF6000;
+      --brand-orange-hover: #E05500;
+      --brand-orange-soft: rgba(255, 96, 0, 0.12);
+      --brand-orange-border: rgba(255, 96, 0, 0.40);
+
+      /* Semantic Feedback Colours */
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --error: #B91C1C;
+      --error-bg: #FEE2E2;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.10);
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark {
+      --bg-primary: #0B1120;
+      --bg-secondary: #111827;
+      --bg-elevated: #1E293B;
+      --border-subtle: #334155;
+      --border-strong: #475569;
+      --text-primary: #F8FAFC;
+      --text-secondary: #E2E8F0;
+      --text-muted: #94A3B8;
+
+      --brand-blue: #3B82F6;
+      --brand-blue-hover: #60A5FA;
+      --brand-blue-soft: rgba(59, 130, 246, 0.18);
+      --brand-blue-border: rgba(59, 130, 246, 0.45);
+
+      --brand-orange: #FF7A26;
+      --brand-orange-hover: #FF944D;
+      --brand-orange-soft: rgba(255, 122, 38, 0.18);
+      --brand-orange-border: rgba(255, 122, 38, 0.45);
+
+      --success: #4ADE80;
+      --success-bg: rgba(22, 163, 74, 0.22);
+      --error: #F87171;
+      --error-bg: rgba(220, 38, 38, 0.22);
+
+      --shadow-card: 0 14px 36px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--brand-blue-soft), transparent 42%),
+        radial-gradient(circle at 88% 100%, var(--brand-orange-soft), transparent 42%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Header */
+    .topbar {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0066FF 0%, #FF6000 100%);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--brand-orange);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .icon-btn {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 3px solid var(--brand-orange);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem 3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Start Screen */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--brand-orange-soft);
+      border: 2px solid var(--brand-orange-border);
+      color: var(--brand-orange);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.8vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .hero-title .accent-blue {
+      color: var(--brand-blue);
+    }
+
+    .hero-title .accent-orange {
+      color: var(--brand-orange);
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 64ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-blue);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* Category Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .cat-card {
+      background: var(--bg-primary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .cat-card:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-2px);
+    }
+
+    .cat-card:focus-visible {
+      outline: 3px solid var(--brand-orange);
+      outline-offset: 2px;
+    }
+
+    .cat-card.active {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      box-shadow: 0 0 0 2px var(--brand-blue);
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1rem;
+      gap: 0.5rem;
+    }
+
+    .cat-count {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-orange);
+      background: var(--brand-orange-soft);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .cat-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Round Info Banner */
+    .round-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-elevated);
+      border: 2px solid var(--brand-blue-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .round-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+
+    .round-pill {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #FFFFFF;
+      border: 2px solid var(--brand-blue);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.75rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: all var(--transition);
+      box-shadow: 0 4px 14px rgba(0, 102, 255, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-blue-hover);
+      border-color: var(--brand-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--brand-orange);
+      outline-offset: 2px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-orange {
+      background: var(--brand-orange);
+      color: #FFFFFF;
+      border: 2px solid var(--brand-orange);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all var(--transition);
+    }
+
+    .btn-orange:hover {
+      background: var(--brand-orange-hover);
+      border-color: var(--brand-orange-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-orange:focus-visible {
+      outline: 3px solid var(--brand-blue);
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.4rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: 3px solid var(--brand-orange);
+      outline-offset: 2px;
+    }
+
+    .start-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .shortcut-hint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    /* Quiz Screen */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .topic-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border: 1.5px solid var(--brand-blue-border);
+    }
+
+    .counter-pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .score-pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--brand-orange);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0066FF 0%, #FF6000 100%);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .question-text {
+      font-size: clamp(1.22rem, 2.6vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 1.4rem;
+      color: var(--text-primary);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-primary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.15rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1.02rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      transition: all var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      transform: translateX(3px);
+    }
+
+    .option-btn:focus-visible {
+      outline: 3px solid var(--brand-orange);
+      outline-offset: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand-blue);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .option-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Answer States */
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .option-btn.correct .option-status {
+      color: var(--success);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .option-btn.incorrect .option-key {
+      background: var(--error);
+      border-color: var(--error);
+      color: #FFFFFF;
+    }
+
+    .option-btn.incorrect .option-status {
+      color: var(--error);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.58;
+    }
+
+    /* Explanation Box */
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.4rem;
+      border-left: 5px solid var(--brand-blue);
+      background: var(--bg-elevated);
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    .feedback-box.is-correct {
+      border-left-color: var(--success);
+    }
+
+    .feedback-box.is-incorrect {
+      border-left-color: var(--error);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .feedback-box.is-correct .feedback-title {
+      color: var(--success);
+    }
+
+    .feedback-box.is-incorrect .feedback-title {
+      color: var(--error);
+    }
+
+    .feedback-body {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Results Screen */
+    .results-header {
+      text-align: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+    }
+
+    .score-ring {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 5px solid var(--brand-blue);
+      background: var(--brand-blue-soft);
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--brand-blue);
+    }
+
+    .score-sub {
+      font-size: 0.85rem;
+      color: var(--brand-orange);
+      font-weight: 700;
+    }
+
+    .grade-label {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .grade-summary {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg-primary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+    }
+
+    .stat-topic {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-bar-wrap {
+      height: 8px;
+      background: var(--bg-secondary);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.45rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0066FF 0%, #FF6000 100%);
+    }
+
+    .stat-nums {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .review-item {
+      background: var(--bg-primary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+
+    .review-q {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+    }
+
+    .review-answers {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .ans-wrong {
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .ans-right {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .review-exp {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.35rem;
+      }
+      .btn-primary, .btn-secondary, .btn-orange {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-dev-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-[#0066FF] selection:text-white">
+<body>
+  <header class="topbar">
+    <a class="brand" id="home-link" title="Return to quiz start">
+      <div class="brand-logo" aria-hidden="true">M</div>
+      <div class="brand-text">
+        <span class="brand-title">Mindera UK Foundation Tech Quiz</span>
+        <span class="brand-sub">Year 9 // KS3 Computing</span>
+      </div>
+    </a>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle colour theme">
+      <span id="theme-icon">☀️</span>
+      <span id="theme-label">Light</span>
+    </button>
+  </header>
 
-    <!-- Top Navigation Bar -->
-    <header class="w-full border-b-2 border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-dev-900/95 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <button onclick="resetToHome()" class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] rounded-xl">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0066FF] to-[#FF6000] flex items-center justify-center text-white shadow-md shadow-[#0066FF]/20 group-hover:scale-105 transition-transform shrink-0">
-                    <i class="fa-solid fa-terminal text-sm"></i>
-                </div>
-                <div>
-                    <span class="font-bold text-base sm:text-xl tracking-tight block leading-tight text-[#0F172A] dark:text-white">Mindera UK Foundation <span class="text-[#FF6000]">Tech Quiz</span></span>
-                    <span class="text-xs font-bold text-[#0066FF] dark:text-[#66A3FF]">Year 9 // KS3 Computing</span>
-                </div>
-            </button>
+  <main class="container">
+    <!-- START SCREEN -->
+    <section id="start-screen" class="card">
+      <div class="hero-badge">Year 9 Computer Science &bull; 64 Questions in Bank</div>
+      <h1 class="hero-title">
+        Mindera UK Foundation <span class="accent-blue">Tech</span> <span class="accent-orange">Quiz</span>
+      </h1>
+      <p class="hero-desc">
+        Practise your Key Stage 3 Computer Science skills. Each round selects <strong>10 randomised questions</strong> from our 64-question bank, with instant explanations after every answer.
+      </p>
 
-            <!-- Right Controls: Live Score (visible during quiz) & Theme Toggle -->
-            <div class="flex items-center gap-3 sm:gap-4">
-                <div id="header-score-badge" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FFF1E8] dark:bg-[#FF6000]/15 border-2 border-[#FF6000]/40 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white">
-                    <i class="fa-solid fa-bolt text-[#FF6000]"></i>
-                    <span>Score: <span id="live-score" class="text-[#0066FF] dark:text-[#66A3FF]">0</span></span>
-                </div>
+      <span class="section-label">1. Choose a Topic</span>
+      <div class="category-grid" id="category-grid"></div>
 
-                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-[#0066FF] dark:hover:border-[#0066FF] flex items-center justify-center text-[#0F172A] dark:text-slate-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]">
-                    <i id="theme-icon" class="fa-solid fa-moon text-base"></i>
-                </button>
+      <div class="round-banner">
+        <div class="round-banner-text">
+          <span class="round-pill">10 Questions</span>
+          <span>Every round gives you <strong>10 questions at a time</strong> with shuffled answer choices.</span>
+        </div>
+      </div>
+
+      <div class="start-footer">
+        <span class="shortcut-hint">Tip: Use keys <span class="kbd">1</span>–<span class="kbd">4</span> to answer &amp; <span class="kbd">Enter</span> for next</span>
+        <button type="button" class="btn-primary" id="start-quiz-btn">
+          <span>Start 10-Question Quiz</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="card hidden" aria-live="polite">
+      <div class="quiz-meta">
+        <div class="pill-group">
+          <span class="topic-pill" id="quiz-topic">Topic</span>
+          <span class="counter-pill" id="quiz-counter">Question 1 of 10</span>
+        </div>
+        <span class="score-pill" id="quiz-score">Score: 0 / 0</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <h2 class="question-text" id="question-text">Question text goes here</h2>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="feedback-box hidden" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div class="feedback-body" id="feedback-body"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn-secondary" id="quit-btn">Change Topic</button>
+        <button type="button" class="btn-primary" id="next-btn" disabled>Next Question &rarr;</button>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="card hidden">
+      <div class="results-header">
+        <div class="score-ring">
+          <span class="score-big" id="final-percent">0%</span>
+          <span class="score-sub" id="final-fraction">0 / 10</span>
+        </div>
+        <h2 class="grade-label" id="grade-label">Great Effort!</h2>
+        <p class="grade-summary" id="grade-summary">Here is how you did across this 10-question round.</p>
+      </div>
+
+      <span class="section-label">Performance by Topic</span>
+      <div class="breakdown-grid" id="breakdown-grid"></div>
+
+      <div id="review-section" class="hidden">
+        <span class="section-label">Questions to Review</span>
+        <div class="review-list" id="review-list"></div>
+      </div>
+
+      <div class="results-actions">
+        <button type="button" class="btn-orange" id="retry-same-btn">New 10-Question Round</button>
+        <button type="button" class="btn-secondary" id="change-topic-btn">Choose Another Topic</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Mindera UK Foundation Tech Quiz &bull; Year 9 (KS3) Computer Science
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * QUESTION BANK (64 Year 9 / KS3 Questions in UK English)
+     * Each session picks 10 randomised questions from the selected category.
+     * ============================================================================
+     */
+    const QUESTION_BANK = [
+      // =========================================================================
+      // HARDWARE & SYSTEMS (16 Questions)
+      // =========================================================================
+      {
+        id: 1,
+        category: "Hardware & Systems",
+        question: "Which component is known as the 'brain' of the computer because it carries out instructions?",
+        options: [
+          "CPU (Central Processing Unit)",
+          "Hard Disk Drive (HDD)",
+          "Power Supply Unit (PSU)",
+          "Monitor"
+        ],
+        answer: 0,
+        explanation: "The CPU fetches, decodes, and executes instructions from programs, acting as the processing centre of the computer."
+      },
+      {
+        id: 2,
+        category: "Hardware & Systems",
+        question: "What happens to the data stored in RAM when you switch off your computer?",
+        options: [
+          "It is wiped because RAM is volatile memory",
+          "It stays saved permanently in RAM",
+          "It is automatically printed out",
+          "It moves onto the graphics card"
+        ],
+        answer: 0,
+        explanation: "RAM (Random Access Memory) is volatile, meaning it needs electrical power to hold data and loses everything when turned off."
+      },
+      {
+        id: 3,
+        category: "Hardware & Systems",
+        question: "Which of these is a solid-state storage device with no moving parts?",
+        options: [
+          "SSD (Solid State Drive)",
+          "DVD-ROM disc",
+          "Magnetic Hard Disk Drive",
+          "Floppy disk"
+        ],
+        answer: 0,
+        explanation: "An SSD stores data on flash memory chips with no spinning disks, making it faster and quieter than a traditional hard drive."
+      },
+      {
+        id: 4,
+        category: "Hardware & Systems",
+        question: "Which group contains ONLY input devices?",
+        options: [
+          "Keyboard, mouse, and microphone",
+          "Monitor, printer, and speakers",
+          "Speakers, headphones, and a monitor",
+          "Projector, keyboard, and printer"
+        ],
+        answer: 0,
+        explanation: "Input devices send data into a computer. A keyboard, mouse, and microphone all send signals into the system."
+      },
+      {
+        id: 5,
+        category: "Hardware & Systems",
+        question: "How many bits are there in 1 byte?",
+        options: [
+          "8 bits",
+          "4 bits",
+          "10 bits",
+          "16 bits"
+        ],
+        answer: 0,
+        explanation: "1 byte equals 8 bits (for example, 01000001). Four bits are known as a nibble."
+      },
+      {
+        id: 6,
+        category: "Hardware & Systems",
+        question: "What is the denary (normal base-10) value of the binary number 0101?",
+        options: [
+          "5",
+          "3",
+          "6",
+          "10"
+        ],
+        answer: 0,
+        explanation: "Using binary place values (8, 4, 2, 1), 0101 has a 1 in the 4s column and a 1 in the 1s column: 4 + 1 = 5."
+      },
+      {
+        id: 7,
+        category: "Hardware & Systems",
+        question: "What is the main job of an operating system such as Windows, macOS, or Linux?",
+        options: [
+          "To manage hardware, memory, files, and run applications",
+          "To cool down the processor fan",
+          "To physically connect the computer to Wi-Fi cables",
+          "To only edit photos and videos"
+        ],
+        answer: 0,
+        explanation: "An operating system acts as the bridge between the user, the software programs, and the computer's hardware."
+      },
+      {
+        id: 8,
+        category: "Hardware & Systems",
+        question: "What is the denary (base-10) value of the binary number 1010?",
+        options: [
+          "10",
+          "8",
+          "12",
+          "6"
+        ],
+        answer: 0,
+        explanation: "Using place values (8, 4, 2, 1), 1010 has 1 eight and 1 two: 8 + 2 = 10."
+      },
+      {
+        id: 9,
+        category: "Hardware & Systems",
+        question: "Which type of memory stores the start-up instructions (BIOS/UEFI) needed when a computer first boots up?",
+        options: [
+          "ROM (Read-Only Memory)",
+          "RAM (Random Access Memory)",
+          "Cache memory",
+          "Virtual memory"
+        ],
+        answer: 0,
+        explanation: "ROM is non-volatile memory that keeps the essential boot instructions permanently, even when the power is off."
+      },
+      {
+        id: 10,
+        category: "Hardware & Systems",
+        question: "Which group contains ONLY output devices?",
+        options: [
+          "Monitor, speakers, and 3D printer",
+          "Webcam, scanner, and touchscreen",
+          "Microphone, monitor, and mouse",
+          "Barcode scanner, keyboard, and headphones"
+        ],
+        answer: 0,
+        explanation: "Output devices present information from the computer to the user—such as visuals on a monitor, sound from speakers, or a printed object."
+      },
+      {
+        id: 11,
+        category: "Hardware & Systems",
+        question: "What are the three steps of the CPU's main instruction cycle?",
+        options: [
+          "Fetch, Decode, Execute",
+          "Input, Save, Delete",
+          "Boot, Load, Restart",
+          "Read, Print, Close"
+        ],
+        answer: 0,
+        explanation: "The CPU continuously fetches an instruction from memory, decodes what it means, and executes (carries out) the action."
+      },
+      {
+        id: 12,
+        category: "Hardware & Systems",
+        question: "How is the number 7 written in 4-bit binary?",
+        options: [
+          "0111",
+          "0101",
+          "1001",
+          "1110"
+        ],
+        answer: 0,
+        explanation: "Using place values (8, 4, 2, 1), 4 + 2 + 1 = 7, which is written as 0111 in 4-bit binary."
+      },
+      {
+        id: 13,
+        category: "Hardware & Systems",
+        question: "Which unit of storage is larger than a megabyte (MB) and smaller than a terabyte (TB)?",
+        options: [
+          "Gigabyte (GB)",
+          "Kilobyte (KB)",
+          "Byte",
+          "Nibble"
+        ],
+        answer: 0,
+        explanation: "In order from smallest to largest: Byte, Kilobyte (KB), Megabyte (MB), Gigabyte (GB), Terabyte (TB)."
+      },
+      {
+        id: 14,
+        category: "Hardware & Systems",
+        question: "What is an 'embedded system'?",
+        options: [
+          "A small computer built into a larger device to do one specific job",
+          "A gaming PC with two monitors",
+          "A laptop connected to a school projector",
+          "A cloud storage server"
+        ],
+        answer: 0,
+        explanation: "Devices like washing machines, microwave ovens, and traffic lights contain embedded systems programmed for a dedicated task."
+      },
+      {
+        id: 15,
+        category: "Hardware & Systems",
+        question: "Which component is responsible for rendering 3D graphics and smooth images on a screen?",
+        options: [
+          "GPU (Graphics Processing Unit)",
+          "PSU (Power Supply Unit)",
+          "NIC (Network Interface Card)",
+          "Optical disc drive"
+        ],
+        answer: 0,
+        explanation: "A GPU is specialised hardware designed to calculate and render images, videos, and 3D games quickly."
+      },
+      {
+        id: 16,
+        category: "Hardware & Systems",
+        question: "What does a CPU clock speed of 3.2 GHz tell you?",
+        options: [
+          "It can perform around 3.2 billion cycles per second",
+          "It has 3.2 gigabytes of hard drive storage",
+          "It uses 3.2 volts of battery power",
+          "The size of the computer screen in inches"
+        ],
+        answer: 0,
+        explanation: "Hertz (Hz) measures cycles per second. One gigahertz (GHz) equals one billion cycles every second."
+      },
+
+      // =========================================================================
+      // NETWORKS & THE INTERNET (16 Questions)
+      // =========================================================================
+      {
+        id: 17,
+        category: "Networks & The Internet",
+        question: "What does LAN stand for in computer networking?",
+        options: [
+          "Local Area Network",
+          "Large Access Node",
+          "Linked Application Network",
+          "Long Antenna Network"
+        ],
+        answer: 0,
+        explanation: "A Local Area Network (LAN) connects computers within a single site, such as a home, school, or office building."
+      },
+      {
+        id: 18,
+        category: "Networks & The Internet",
+        question: "Which device connects your home network to the Internet and directs data packets?",
+        options: [
+          "Router",
+          "Scanner",
+          "Graphics card",
+          "USB memory stick"
+        ],
+        answer: 0,
+        explanation: "A router forwards data packets between your local home devices and your Internet Service Provider (ISP)."
+      },
+      {
+        id: 19,
+        category: "Networks & The Internet",
+        question: "What is the purpose of an IP address on a network?",
+        options: [
+          "To uniquely identify each device so data reaches the right place",
+          "To measure how bright your screen is",
+          "To speed up the computer's cooling fans",
+          "To store saved passwords in a browser"
+        ],
+        answer: 0,
+        explanation: "Just like a house address for post, an IP address tells networks where to send requested web pages and messages."
+      },
+      {
+        id: 20,
+        category: "Networks & The Internet",
+        question: "What does the padlock icon and 'https://' in a web browser address bar tell you?",
+        options: [
+          "Data sent between your browser and the website is encrypted",
+          "The website never uses any cookies",
+          "The page will work without an Internet connection",
+          "The website is owned by your school"
+        ],
+        answer: 0,
+        explanation: "HTTPS encrypts data in transit so others on the same network cannot read passwords or personal details."
+      },
+      {
+        id: 21,
+        category: "Networks & The Internet",
+        question: "What is the main difference between the Internet and the World Wide Web (WWW)?",
+        options: [
+          "The Internet is the global hardware network; the Web is the collection of websites on it",
+          "They are two completely different names for Google Chrome",
+          "The Web is made of cables, while the Internet is only email",
+          "The Internet only works on mobile phones"
+        ],
+        answer: 0,
+        explanation: "The Internet is the physical network of routers, cables, and servers; the World Wide Web is the service of web pages accessed over it."
+      },
+      {
+        id: 22,
+        category: "Networks & The Internet",
+        question: "In networking, what does 'bandwidth' measure?",
+        options: [
+          "The maximum amount of data that can be transferred per second",
+          "The physical width of an Ethernet cable in millimetres",
+          "The number of tabs open in a web browser",
+          "How long a laptop battery lasts"
+        ],
+        answer: 0,
+        explanation: "Higher bandwidth (usually measured in Mbps or Gbps) lets more data travel at once, making streaming and downloads smoother."
+      },
+      {
+        id: 23,
+        category: "Networks & The Internet",
+        question: "What does WAN stand for?",
+        options: [
+          "Wide Area Network",
+          "Wireless Access Network",
+          "Web Application Number",
+          "Wired Audio Network"
+        ],
+        answer: 0,
+        explanation: "A Wide Area Network (WAN) covers a large geographical area, connecting multiple LANs together—the Internet is the biggest WAN."
+      },
+      {
+        id: 24,
+        category: "Networks & The Internet",
+        question: "How is large data (such as a video or web page) sent across the Internet?",
+        options: [
+          "It is split into small chunks called packets and reassembled at the destination",
+          "It is sent as one single giant file down a dedicated wire",
+          "It is converted into sound waves and played aloud",
+          "It is printed and scanned at every router"
+        ],
+        answer: 0,
+        explanation: "Packet switching breaks data into small packets that can take the fastest available routes and be put back in order when they arrive."
+      },
+      {
+        id: 25,
+        category: "Networks & The Internet",
+        question: "Which type of network cable transmits data using pulses of light at very high speeds?",
+        options: [
+          "Fibre-optic cable",
+          "Copper power lead",
+          "HDMI audio cable",
+          "VGA monitor cable"
+        ],
+        answer: 0,
+        explanation: "Fibre-optic cables send pulses of light down thin glass strands, allowing ultra-fast data transfer over long distances."
+      },
+      {
+        id: 26,
+        category: "Networks & The Internet",
+        question: "What is 'cloud storage'?",
+        options: [
+          "Saving files on remote servers accessed via the Internet",
+          "Storing files inside a weather satellite",
+          "Saving files only on a USB flash drive",
+          "Keeping files inside the computer's RAM"
+        ],
+        answer: 0,
+        explanation: "Cloud storage (such as OneDrive or Google Drive) keeps your files on secure remote servers so you can access them from any device."
+      },
+      {
+        id: 27,
+        category: "Networks & The Internet",
+        question: "What does URL stand for?",
+        options: [
+          "Uniform Resource Locator",
+          "Universal Router Link",
+          "User Registration List",
+          "Uploaded Remote Location"
+        ],
+        answer: 0,
+        explanation: "A URL is the full web address (such as https://www.example.org) used to locate a specific resource on the web."
+      },
+      {
+        id: 28,
+        category: "Networks & The Internet",
+        question: "What does the Domain Name System (DNS) do when you type a web address like www.example.co.uk?",
+        options: [
+          "It translates the human-friendly domain name into an IP address",
+          "It scans your keyboard for dust",
+          "It automatically writes HTML code for your website",
+          "It blocks all images from loading"
+        ],
+        answer: 0,
+        explanation: "DNS acts like the Internet's phonebook, turning easy-to-remember website names into the numeric IP addresses computers need."
+      },
+      {
+        id: 29,
+        category: "Networks & The Internet",
+        question: "Compared to Wi-Fi, what is a key advantage of connecting a desktop PC with an Ethernet cable?",
+        options: [
+          "A faster, more reliable connection with less interference",
+          "You can walk around the school field while still plugged in",
+          "It does not require a router or switch",
+          "It increases the size of your hard drive"
+        ],
+        answer: 0,
+        explanation: "Wired Ethernet connections are less affected by walls or other wireless devices, giving steady speeds and low delay."
+      },
+      {
+        id: 30,
+        category: "Networks & The Internet",
+        question: "Which wireless technology is best for connecting wireless headphones to a phone over a short distance (around 10 metres)?",
+        options: [
+          "Bluetooth",
+          "Fibre-optic broadband",
+          "4G mobile mast",
+          "Ethernet"
+        ],
+        answer: 0,
+        explanation: "Bluetooth is designed for low-power, short-range connections between personal devices like phones, speakers, and keyboards."
+      },
+      {
+        id: 31,
+        category: "Networks & The Internet",
+        question: "In a school network, what is the main role of a 'file server'?",
+        options: [
+          "To centrally store and manage student and staff files",
+          "To project images onto the classroom whiteboard",
+          "To charge all the laptops overnight",
+          "To cool down the computer room"
+        ],
+        answer: 0,
+        explanation: "A central file server lets students log into any school computer and access their saved work from one secure location."
+      },
+      {
+        id: 32,
+        category: "Networks & The Internet",
+        question: "Which language is used to structure the content and headings of a web page?",
+        options: [
+          "HTML",
+          "SQL",
+          "Scratch",
+          "Binary"
+        ],
+        answer: 0,
+        explanation: "HTML (HyperText Markup Language) defines the headings, paragraphs, links, and images that make up a web page."
+      },
+
+      // =========================================================================
+      // ONLINE SAFETY & CYBERSECURITY (16 Questions)
+      // =========================================================================
+      {
+        id: 33,
+        category: "Online Safety & Cybersecurity",
+        question: "You get an email claiming your gaming account will be deleted unless you click a link and enter your password right away. What is this called?",
+        options: [
+          "Phishing",
+          "Defragmentation",
+          "Debugging",
+          "Buffering"
+        ],
+        answer: 0,
+        explanation: "Phishing uses fake, urgent messages to trick people into handing over passwords or personal information."
+      },
+      {
+        id: 34,
+        category: "Online Safety & Cybersecurity",
+        question: "How does Two-Factor Authentication (2FA) help keep your accounts safe?",
+        options: [
+          "It asks for a second proof of identity, like a code sent to your phone, as well as your password",
+          "It lets you log in without using any password at all",
+          "It changes your username every two days",
+          "It doubles your Internet download speed"
+        ],
+        answer: 0,
+        explanation: "Even if someone guesses or steals your password, they still cannot log in without the second verification step."
+      },
+      {
+        id: 35,
+        category: "Online Safety & Cybersecurity",
+        question: "Which of these is the strongest password?",
+        options: [
+          "PurpleTiger!84Rain",
+          "password123",
+          "qwerty2026",
+          "football"
+        ],
+        answer: 0,
+        explanation: "Combining three random words with uppercase letters, numbers, and symbols makes a password long and very hard to guess."
+      },
+      {
+        id: 36,
+        category: "Online Safety & Cybersecurity",
+        question: "What is your 'digital footprint'?",
+        options: [
+          "The trail of data, posts, and activity you leave behind when using the Internet",
+          "The number of steps counted by a smartwatch",
+          "The physical size of your laptop on a desk",
+          "A temporary history file that disappears when you close your browser"
+        ],
+        answer: 0,
+        explanation: "Comments, photos, and searches can stay online for years, forming a lasting record of your online activity."
+      },
+      {
+        id: 37,
+        category: "Online Safety & Cybersecurity",
+        question: "What is 'malware'?",
+        options: [
+          "Harmful software designed to damage, disrupt, or gain unauthorised access to a device",
+          "A free app for editing school presentations",
+          "A protective case for a tablet",
+          "An update for your web browser"
+        ],
+        answer: 0,
+        explanation: "Malware (short for malicious software) includes viruses, trojans, spyware, and ransomware."
+      },
+      {
+        id: 38,
+        category: "Online Safety & Cybersecurity",
+        question: "Why is 'encryption' used when sending private messages or bank details online?",
+        options: [
+          "It scrambles the data into secret code so only the intended receiver can read it",
+          "It makes the message font larger and easier to read",
+          "It deletes the message before it arrives",
+          "It compresses images into black and white"
+        ],
+        answer: 0,
+        explanation: "Encryption turns readable text (plaintext) into scrambled ciphertext that requires a secret key to unlock."
+      },
+      {
+        id: 39,
+        category: "Online Safety & Cybersecurity",
+        question: "What does a network 'firewall' do?",
+        options: [
+          "Monitors incoming and outgoing traffic and blocks unauthorised connections",
+          "Stops a laptop battery from getting too warm",
+          "Automatically deletes old school essays",
+          "Boosts the brightness of your monitor"
+        ],
+        answer: 0,
+        explanation: "A firewall acts like a security guard at a network gate, checking data packets against safety rules."
+      },
+      {
+        id: 40,
+        category: "Online Safety & Cybersecurity",
+        question: "You create a new account on a gaming or social app. What is the safest way to set up your profile?",
+        options: [
+          "Set your profile to private and use a nickname instead of your full real name",
+          "Make your profile completely public so anyone online can see your details",
+          "Use the same password you already use for your school email",
+          "Turn off all privacy and safety settings"
+        ],
+        answer: 0,
+        explanation: "Keeping profiles private and avoiding real personal details helps protect your privacy and keeps you in control of who can contact you."
+      },
+      {
+        id: 41,
+        category: "Online Safety & Cybersecurity",
+        question: "What type of malware locks your files and demands money to unlock them?",
+        options: [
+          "Ransomware",
+          "Freeware",
+          "Firmware",
+          "Spreadsheet software"
+        ],
+        answer: 0,
+        explanation: "Ransomware encrypts a victim's files so they cannot open them, which is why keeping regular offline backups is so important."
+      },
+      {
+        id: 42,
+        category: "Online Safety & Cybersecurity",
+        question: "Why is it important to install operating system and app updates promptly?",
+        options: [
+          "Updates often fix security weaknesses that hackers could exploit",
+          "Updates make your monitor physically bigger",
+          "Updates remove the need for any passwords",
+          "Updates turn off your firewall permanently"
+        ],
+        answer: 0,
+        explanation: "Software updates include security patches that close newly discovered vulnerabilities in programs."
+      },
+      {
+        id: 43,
+        category: "Online Safety & Cybersecurity",
+        question: "What is the safest way to manage many different strong passwords?",
+        options: [
+          "Use a trusted password manager protected by one strong master password",
+          "Use the exact same short password for every website",
+          "Write all your passwords on a sticky note on your monitor",
+          "Post your passwords in a group chat so you do not forget them"
+        ],
+        answer: 0,
+        explanation: "A password manager stores unique, complex passwords safely in an encrypted vault so you do not reuse passwords."
+      },
+      {
+        id: 44,
+        category: "Online Safety & Cybersecurity",
+        question: "What is a 'brute-force attack' in cybersecurity?",
+        options: [
+          "Using software to rapidly try thousands of password combinations until one works",
+          "Dropping a desktop computer onto the floor",
+          "Unplugging a router from the wall socket",
+          "Sending a large video attachment by email"
+        ],
+        answer: 0,
+        explanation: "Automated tools can test thousands of common passwords per second, which is why long, complex passwords are essential."
+      },
+      {
+        id: 45,
+        category: "Online Safety & Cybersecurity",
+        question: "Why should you be careful when logging into personal accounts on free public Wi-Fi (such as in a café)?",
+        options: [
+          "Unencrypted public Wi-Fi can make it easier for attackers on the same network to intercept data",
+          "Public Wi-Fi automatically formats your hard drive",
+          "Public Wi-Fi permanently changes your screen resolution",
+          "Websites charge extra money when opened on public Wi-Fi"
+        ],
+        answer: 0,
+        explanation: "On open public networks, always look for HTTPS padlock icons and avoid accessing sensitive accounts if the network is unsecured."
+      },
+      {
+        id: 46,
+        category: "Online Safety & Cybersecurity",
+        question: "What is 'shoulder surfing'?",
+        options: [
+          "Someone watching over your shoulder to see your PIN or password as you type it",
+          "A water sport played with a waterproof tablet",
+          "Browsing websites quickly using keyboard shortcuts",
+          "Sharing your screen during an online lesson"
+        ],
+        answer: 0,
+        explanation: "Always shield your screen or keypad when typing passwords or PINs in public places or busy classrooms."
+      },
+      {
+        id: 47,
+        category: "Online Safety & Cybersecurity",
+        question: "What is 'social engineering' in computing?",
+        options: [
+          "Tricking or manipulating people into giving away confidential information",
+          "Building a faster school Wi-Fi router",
+          "Writing a program in Python to sort numbers",
+          "Repairing a broken keyboard key"
+        ],
+        answer: 0,
+        explanation: "Social engineering targets human trust—for example, pretending to be IT support to ask for someone's login details."
+      },
+      {
+        id: 48,
+        category: "Online Safety & Cybersecurity",
+        question: "A website pop-up claims your computer has a virus and tells you to click a button to fix it immediately. What should you do?",
+        options: [
+          "Close the browser tab without clicking the pop-up and run your trusted antivirus software",
+          "Click the button right away and download the file it offers",
+          "Type your school network password into the pop-up box",
+          "Forward the pop-up link to all your friends"
+        ],
+        answer: 0,
+        explanation: "Fake warning pop-ups are a common trick to make you download malware; always close the tab and use genuine security software."
+      },
+
+      // =========================================================================
+      // PROGRAMMING & CS (16 Questions)
+      // =========================================================================
+      {
+        id: 49,
+        category: "Programming & CS",
+        question: "In programming, what is a 'variable'?",
+        options: [
+          "A named space in memory used to store a value that can change",
+          "A bug that stops a program from starting",
+          "A type of cable that connects a mouse to a PC",
+          "A rule that prevents anyone from editing code"
+        ],
+        answer: 0,
+        explanation: "A variable acts like a labelled box in memory (such as score = 10) whose stored value can be updated while the program runs."
+      },
+      {
+        id: 50,
+        category: "Programming & CS",
+        question: "Which data type can only hold one of two values: True or False?",
+        options: [
+          "Boolean",
+          "Integer",
+          "String",
+          "Float"
+        ],
+        answer: 0,
+        explanation: "A Boolean data type stores logical values (True or False), often used in conditions such as game_over = False."
+      },
+      {
+        id: 51,
+        category: "Programming & CS",
+        question: "In Python, which statement is used to make a decision (selection) based on a condition?",
+        options: [
+          "if / elif / else",
+          "print()",
+          "import",
+          "input()"
+        ],
+        answer: 0,
+        explanation: "Selection statements (if, elif, else) let a program choose different paths depending on whether a condition is True or False."
+      },
+      {
+        id: 52,
+        category: "Programming & CS",
+        question: "What does 'iteration' mean in computer programming?",
+        options: [
+          "Repeating a block of code using a loop (such as a for or while loop)",
+          "Deleting all comments from a program",
+          "Turning off the monitor after coding",
+          "Renaming a file on the desktop"
+        ],
+        answer: 0,
+        explanation: "Iteration saves repeating code manually by using loops like 'for' or 'while' to run instructions multiple times."
+      },
+      {
+        id: 53,
+        category: "Programming & CS",
+        question: "What is an 'algorithm'?",
+        options: [
+          "A clear, step-by-step set of instructions to solve a problem or complete a task",
+          "A physical microchip inside a smartphone",
+          "A type of computer virus",
+          "A website used for video calls"
+        ],
+        answer: 0,
+        explanation: "An algorithm is a precise sequence of steps—like a recipe—that a computer or person can follow to solve a problem."
+      },
+      {
+        id: 54,
+        category: "Programming & CS",
+        question: "You forget a closing bracket or colon in Python and the program will not run. What kind of error is this?",
+        options: [
+          "Syntax error",
+          "Hardware error",
+          "Network timeout",
+          "Battery error"
+        ],
+        answer: 0,
+        explanation: "A syntax error happens when code breaks the grammar rules of the programming language, stopping it from running."
+      },
+      {
+        id: 55,
+        category: "Programming & CS",
+        question: "Which data type is best for storing a whole number such as 14?",
+        options: [
+          "Integer",
+          "String",
+          "Boolean",
+          "Character"
+        ],
+        answer: 0,
+        explanation: "An integer stores positive or negative whole numbers without decimal points (for example, 14 or -3)."
+      },
+      {
+        id: 56,
+        category: "Programming & CS",
+        question: "Which data type is best for storing text such as \"Year 9 Computing\"?",
+        options: [
+          "String",
+          "Integer",
+          "Float (Real)",
+          "Boolean"
+        ],
+        answer: 0,
+        explanation: "A string stores a sequence of characters—letters, spaces, numbers, or symbols—usually inside quotation marks."
+      },
+      {
+        id: 57,
+        category: "Programming & CS",
+        question: "What will the Python code print(5 + 3 * 2) output?",
+        options: [
+          "11",
+          "16",
+          "10",
+          "13"
+        ],
+        answer: 0,
+        explanation: "Python follows BIDMAS/order of operations, so multiplication runs before addition: 3 * 2 = 6, then 5 + 6 = 11."
+      },
+      {
+        id: 58,
+        category: "Programming & CS",
+        question: "What is a 'logic error' in a computer program?",
+        options: [
+          "The program runs without crashing, but produces the wrong result",
+          "The computer refuses to switch on",
+          "A missing quotation mark stops the code from starting",
+          "The Wi-Fi disconnects while saving"
+        ],
+        answer: 0,
+        explanation: "For example, using '+' instead of '*' when calculating area will still run, but give the wrong answer—that is a logic error."
+      },
+      {
+        id: 59,
+        category: "Programming & CS",
+        question: "In computational thinking, what is 'decomposition'?",
+        options: [
+          "Breaking a complex problem down into smaller, easier-to-solve parts",
+          "Deleting all your code and starting again",
+          "Making a program run in slow motion",
+          "Converting text into binary numbers"
+        ],
+        answer: 0,
+        explanation: "Decomposition makes big projects (like designing a game) manageable by splitting them into smaller tasks such as movement, scoring, and sound."
+      },
+      {
+        id: 60,
+        category: "Programming & CS",
+        question: "In computational thinking, what is 'abstraction'?",
+        options: [
+          "Focusing on the important details and ignoring unnecessary information",
+          "Adding extra animations to every button",
+          "Writing every program in machine code",
+          "Printing out all lines of code on paper"
+        ],
+        answer: 0,
+        explanation: "A London Underground map is a classic example of abstraction: it hides exact street bends so passengers can clearly see station connections."
+      },
+      {
+        id: 61,
+        category: "Programming & CS",
+        question: "What does a 'for' loop do in Python when you write: for i in range(4):",
+        options: [
+          "Repeats the indented code 4 times",
+          "Runs the code only if i equals 4",
+          "Stops the program after 4 seconds",
+          "Creates 4 new Python files"
+        ],
+        answer: 0,
+        explanation: "A count-controlled 'for' loop with range(4) repeats its indented block of instructions 4 times (for i = 0, 1, 2, 3)."
+      },
+      {
+        id: 62,
+        category: "Programming & CS",
+        question: "Why do programmers add comments (such as # Calculate total score) to their code?",
+        options: [
+          "To explain how the code works to humans; the computer ignores them",
+          "To make the program run twice as fast",
+          "To encrypt the Python file with a password",
+          "To display pop-up messages to the user"
+        ],
+        answer: 0,
+        explanation: "Comments make programs easier to read, understand, and maintain when you or a teammate return to the code later."
+      },
+      {
+        id: 63,
+        category: "Programming & CS",
+        question: "What is an 'IDE' (Integrated Development Environment) used for?",
+        options: [
+          "Writing, testing, and debugging code in one application",
+          "Cooling down the graphics card",
+          "Connecting a school network to the Internet",
+          "Scanning printed worksheets into PDFs"
+        ],
+        answer: 0,
+        explanation: "An IDE (such as IDLE, Thonny, or VS Code) gives programmers a code editor, syntax highlighting, and debugging tools in one place."
+      },
+      {
+        id: 64,
+        category: "Programming & CS",
+        question: "Which flowchart shape is normally used to show a decision (a Yes/No question)?",
+        options: [
+          "Diamond",
+          "Rectangle",
+          "Oval",
+          "Circle"
+        ],
+        answer: 0,
+        explanation: "In flowcharts, ovals show Start/Stop, rectangles show processes, and diamonds represent decisions with Yes/No branches."
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & CONSTANTS
+     * ============================================================================
+     */
+    const QUESTIONS_PER_ROUND = 10;
+
+    const CATEGORY_META = {
+      "All": {
+        label: "All Year 9 Topics",
+        desc: "A 10-question mix across hardware, networks, online safety, and coding."
+      },
+      "Hardware & Systems": {
+        label: "Hardware & Systems",
+        desc: "CPU, RAM vs storage, input/output devices, and beginner binary."
+      },
+      "Networks & The Internet": {
+        label: "Networks & The Internet",
+        desc: "LAN/WAN, routers, IP addresses, DNS, HTTPS, and the Web."
+      },
+      "Online Safety & Cybersecurity": {
+        label: "Online Safety & Security",
+        desc: "Phishing, 2FA, strong passwords, digital footprints, and encryption."
+      },
+      "Programming & CS": {
+        label: "Programming & CS",
+        desc: "Variables, data types, selection, loops, algorithms, and errors."
+      }
+    };
+
+    const state = {
+      selectedCategory: "All",
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      history: []
+    };
+
+    /**
+     * ============================================================================
+     * UTILITIES
+     * ============================================================================
+     */
+    function shuffleArray(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(rawQ) {
+      const indexedOptions = rawQ.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === rawQ.answer
+      }));
+      const shuffledOptions = shuffleArray(indexedOptions);
+      return {
+        ...rawQ,
+        shuffledOptions,
+        correctIndex: shuffledOptions.findIndex(opt => opt.isCorrect)
+      };
+    }
+
+    /**
+     * ============================================================================
+     * THEME HANDLING (Default Light High-Contrast, Optional Dark Mode)
+     * ============================================================================
+     */
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.classList.add("dark");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Dark";
+      } else {
+        document.documentElement.classList.remove("dark");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Light";
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("mindera_quiz_theme");
+      applyTheme(saved === "dark" ? "dark" : "light");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      const next = isDark ? "light" : "dark";
+      localStorage.setItem("mindera_quiz_theme", next);
+      applyTheme(next);
+    });
+
+    /**
+     * ============================================================================
+     * START SCREEN SETUP
+     * ============================================================================
+     */
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+    const categoryGrid = document.getElementById("category-grid");
+    const startQuizBtn = document.getElementById("start-quiz-btn");
+
+    function renderCategories() {
+      const categories = ["All", ...new Set(QUESTION_BANK.map(q => q.category))];
+      categoryGrid.innerHTML = "";
+
+      categories.forEach(cat => {
+        const count = cat === "All"
+          ? QUESTION_BANK.length
+          : QUESTION_BANK.filter(q => q.category === cat).length;
+
+        const meta = CATEGORY_META[cat] || { label: cat, desc: "" };
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-card" + (state.selectedCategory === cat ? " active" : "");
+        btn.setAttribute("aria-pressed", state.selectedCategory === cat ? "true" : "false");
+        btn.innerHTML = `
+          <div class="cat-header">
+            <span>${meta.label}</span>
+            <span class="cat-count">${count} Qs</span>
+          </div>
+          <span class="cat-desc">${meta.desc}</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = cat;
+          renderCategories();
+        });
+        categoryGrid.appendChild(btn);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * QUIZ ENGINE (Always 10 Questions per Round)
+     * ============================================================================
+     */
+    const quizTopic = document.getElementById("quiz-topic");
+    const quizCounter = document.getElementById("quiz-counter");
+    const quizScore = document.getElementById("quiz-score");
+    const progressFill = document.getElementById("progress-fill");
+    const progressBarContainer = document.getElementById("progress-bar-container");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackBody = document.getElementById("feedback-body");
+    const nextBtn = document.getElementById("next-btn");
+
+    function showScreen(screen) {
+      startScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      screen.classList.remove("hidden");
+    }
+
+    function startQuiz() {
+      const pool = state.selectedCategory === "All"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.category === state.selectedCategory);
+
+      const roundSize = Math.min(QUESTIONS_PER_ROUND, pool.length);
+      const selected = shuffleArray(pool).slice(0, roundSize).map(prepareQuestion);
+
+      state.questions = selected;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.answered = false;
+      state.history = [];
+
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = state.questions.length;
+      const q = state.questions[state.currentIndex];
+      state.answered = false;
+
+      quizTopic.textContent = q.category;
+      quizCounter.textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      quizScore.textContent = `Score: ${state.score} / ${state.currentIndex}`;
+
+      const pct = Math.round((state.currentIndex / total) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressBarContainer.setAttribute("aria-valuenow", String(pct));
+
+      questionText.textContent = q.question;
+      feedbackBox.classList.add("hidden");
+      feedbackBox.classList.remove("is-correct", "is-incorrect");
+
+      nextBtn.disabled = true;
+      nextBtn.textContent = state.currentIndex === total - 1
+        ? "See Final Results →"
+        : "Next Question →";
+
+      const letters = ["A", "B", "C", "D"];
+      optionsList.innerHTML = "";
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.index = String(idx);
+        btn.innerHTML = `
+          <span class="option-key">${letters[idx]}</span>
+          <span class="option-text">${opt.text}</span>
+          <span class="option-status" aria-hidden="true"></span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = selectedIndex === q.correctIndex;
+      if (isCorrect) {
+        state.score += 1;
+      }
+
+      state.history.push({
+        question: q.question,
+        category: q.category,
+        selectedText: q.shuffledOptions[selectedIndex].text,
+        correctText: q.shuffledOptions[q.correctIndex].text,
+        isCorrect,
+        explanation: q.explanation
+      });
+
+      const optionButtons = optionsList.querySelectorAll(".option-btn");
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const statusEl = btn.querySelector(".option-status");
+        if (idx === q.correctIndex) {
+          btn.classList.add("correct");
+          statusEl.textContent = "✓ Correct";
+        } else if (idx === selectedIndex) {
+          btn.classList.add("incorrect");
+          statusEl.textContent = "✕ Your choice";
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      quizScore.textContent = `Score: ${state.score} / ${state.currentIndex + 1}`;
+      const pct = Math.round(((state.currentIndex + 1) / state.questions.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressBarContainer.setAttribute("aria-valuenow", String(pct));
+
+      feedbackBox.classList.remove("hidden", "is-correct", "is-incorrect");
+      feedbackBox.classList.add(isCorrect ? "is-correct" : "is-incorrect");
+      feedbackTitle.textContent = isCorrect ? "Spot on!" : "Not quite — here is why:";
+      feedbackBody.textContent = q.explanation;
+
+      nextBtn.disabled = false;
+      nextBtn.focus();
+    }
+
+    function advanceQuiz() {
+      if (!state.answered) return;
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        renderResults();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * RESULTS & DIAGNOSTICS
+     * ============================================================================
+     */
+    const finalPercent = document.getElementById("final-percent");
+    const finalFraction = document.getElementById("final-fraction");
+    const gradeLabel = document.getElementById("grade-label");
+    const gradeSummary = document.getElementById("grade-summary");
+    const breakdownGrid = document.getElementById("breakdown-grid");
+    const reviewSection = document.getElementById("review-section");
+    const reviewList = document.getElementById("review-list");
+
+    function renderResults() {
+      showScreen(resultsScreen);
+      const total = state.questions.length;
+      const pct = Math.round((state.score / total) * 100);
+
+      finalPercent.textContent = `${pct}%`;
+      finalFraction.textContent = `${state.score} / ${total}`;
+
+      if (pct >= 90) {
+        gradeLabel.textContent = "Outstanding!";
+        gradeSummary.textContent = "Brilliant Year 9 Computer Science knowledge across the board.";
+      } else if (pct >= 70) {
+        gradeLabel.textContent = "Great Job!";
+        gradeSummary.textContent = "Solid understanding! Check any missed questions below to aim for 100%.";
+      } else if (pct >= 50) {
+        gradeLabel.textContent = "Good Effort!";
+        gradeSummary.textContent = "You are on the right track. Read through the explanations below and try another round.";
+      } else {
+        gradeLabel.textContent = "Keep Practising!";
+        gradeSummary.textContent = "Review the explanations below, then start a fresh 10-question round to build your score.";
+      }
+
+      // Topic Breakdown
+      const topicStats = {};
+      state.history.forEach(item => {
+        if (!topicStats[item.category]) {
+          topicStats[item.category] = { correct: 0, total: 0 };
+        }
+        topicStats[item.category].total += 1;
+        if (item.isCorrect) topicStats[item.category].correct += 1;
+      });
+
+      breakdownGrid.innerHTML = "";
+      Object.entries(topicStats).forEach(([topic, data]) => {
+        const topicPct = Math.round((data.correct / data.total) * 100);
+        const card = document.createElement("div");
+        card.className = "stat-card";
+        card.innerHTML = `
+          <div class="stat-topic">${topic}</div>
+          <div class="stat-bar-wrap">
+            <div class="stat-bar-fill" style="width: ${topicPct}%"></div>
+          </div>
+          <div class="stat-nums">${data.correct} / ${data.total} correct (${topicPct}%)</div>
+        `;
+        breakdownGrid.appendChild(card);
+      });
+
+      // Missed Questions Review
+      const missed = state.history.filter(item => !item.isCorrect);
+      if (missed.length > 0) {
+        reviewSection.classList.remove("hidden");
+        reviewList.innerHTML = "";
+        missed.forEach(item => {
+          const el = document.createElement("div");
+          el.className = "review-item";
+          el.innerHTML = `
+            <div class="review-q">${item.question}</div>
+            <div class="review-answers">
+              <div class="ans-wrong">Your answer: ${item.selectedText}</div>
+              <div class="ans-right">Correct answer: ${item.correctText}</div>
             </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-8 sm:py-12">
-        <div class="w-full max-w-3xl">
-
-            <!-- VIEW 1: START / CATEGORY SELECTION SCREEN -->
-            <section id="start-screen" class="bg-white dark:bg-dev-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none p-6 sm:p-10 transition-all">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF1E8] dark:bg-[#FF6000]/15 border border-[#FFD1B5] dark:border-[#FF6000]/40 text-[#993900] dark:text-[#FFB380] text-xs font-bold mb-5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF6000] animate-pulse"></span>
-                    <span id="bank-count-badge">64 KS3 Questions Ready</span>
-                </div>
-
-                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-3 text-[#0F172A] dark:text-white">
-                    Mindera UK Foundation Tech Quiz
-                </h1>
-                <p class="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
-                    Practise your Year 9 computing skills across hardware, networks, online safety, and Python-style programming concepts. Every round gives you 10 randomised questions with shuffled answer choices!
-                </p>
-
-                <!-- Category Filter Grid -->
-                <div class="mb-6">
-                    <label class="block text-xs uppercase tracking-wider text-[#0066FF] dark:text-[#66A3FF] font-bold mb-3">
-                        Select Topic Category
-                    </label>
-                    <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                        <!-- Populated dynamically via JS -->
-                    </div>
-                </div>
-
-                <!-- Fixed 10-Question Round Indicator -->
-                <div class="mb-8 p-4 rounded-xl bg-[#EBF3FF] dark:bg-[#0066FF]/15 border-2 border-[#B8D4FF] dark:border-[#0066FF]/40 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shrink-0 shadow-sm">
-                            <i class="fa-solid fa-shuffle text-sm"></i>
-                        </div>
-                        <div>
-                            <div class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white">10-Question Round</div>
-                            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">Drawn randomly from <span id="active-pool-count" class="font-bold text-[#0066FF] dark:text-[#66A3FF]">64</span> questions</div>
-                        </div>
-                    </div>
-                    <span class="px-3 py-1.5 rounded-lg bg-[#FF6000] text-white text-xs sm:text-sm font-bold shadow-sm shrink-0">
-                        10 Qs / Run
-                    </span>
-                </div>
-
-                <!-- Launch Button -->
-                <button id="start-quiz-btn" class="w-full py-4 px-6 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-base sm:text-lg shadow-lg shadow-[#0066FF]/25 flex items-center justify-center gap-3 transition-all active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/40">
-                    <span>Start 10-Question Quiz</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-            </section>
-
-            <!-- VIEW 2: ACTIVE QUIZ INTERFACE -->
-            <section id="quiz-screen" class="hidden bg-white dark:bg-dev-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none overflow-hidden">
-                <!-- Progress Bar Header -->
-                <div class="bg-[#F8FAFC] dark:bg-slate-800/70 px-6 sm:px-8 pt-5 pb-5 border-b-2 border-slate-200 dark:border-slate-800">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span id="question-category-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-bold bg-[#EBF3FF] text-[#0052CC] dark:bg-[#0066FF]/20 dark:text-[#80B3FF] border border-[#B8D4FF] dark:border-[#0066FF]/40">
-                            Category
-                        </span>
-                        <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-bold">
-                            Question <span id="current-q-num" class="text-[#0066FF] dark:text-[#66A3FF] font-bold">1</span> of <span id="total-q-num" class="text-[#0F172A] dark:text-white">10</span>
-                        </span>
-                    </div>
-                    <!-- Visual Progress Track -->
-                    <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#0066FF] to-[#FF6000] rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
-                    </div>
-                </div>
-
-                <!-- Question Body & Options -->
-                <div class="p-6 sm:p-8">
-                    <h2 id="question-text" class="text-xl sm:text-2xl font-bold leading-snug mb-6 text-[#0F172A] dark:text-white">
-                        Loading question...
-                    </h2>
-
-                    <!-- Answer Options Container -->
-                    <div id="options-container" class="space-y-3.5">
-                        <!-- Answer buttons injected here -->
-                    </div>
-
-                    <!-- Instant Technical Feedback Box -->
-                    <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border-2 transition-all">
-                        <div class="flex items-start gap-3.5">
-                            <div id="feedback-icon" class="mt-0.5 text-xl"></div>
-                            <div class="flex-1">
-                                <h3 id="feedback-title" class="font-bold text-base sm:text-lg mb-1"></h3>
-                                <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Action Row -->
-                    <div class="mt-8 pt-5 border-t-2 border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <button onclick="resetToHome()" class="text-sm font-bold text-slate-600 hover:text-[#FF6000] dark:text-slate-400 dark:hover:text-[#FF8533] flex items-center gap-1.5 py-2 px-3 rounded-lg hover:bg-[#FFF1E8] dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6000]">
-                            <i class="fa-solid fa-xmark"></i> Abort
-                        </button>
-
-                        <button id="next-btn" class="hidden py-3.5 px-6 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm sm:text-base shadow-md shadow-[#0066FF]/25 items-center gap-2 transition-all active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/40">
-                            <span id="next-btn-text">Next Question</span>
-                            <i class="fa-solid fa-chevron-right text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- VIEW 3: FINAL RESULTS & BREAKDOWN SCREEN -->
-            <section id="results-screen" class="hidden bg-white dark:bg-dev-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none p-6 sm:p-10">
-                <div class="text-center max-w-lg mx-auto mb-8">
-                    <div id="result-trophy-wrap" class="w-16 h-16 rounded-2xl bg-[#FFF1E8] dark:bg-[#FF6000]/20 text-[#FF6000] flex items-center justify-center text-3xl mx-auto mb-4 border-2 border-[#FFD1B5] dark:border-[#FF6000]/40">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-[#0F172A] dark:text-white">Round Complete</h2>
-                    <p id="result-rank-message" class="text-slate-700 dark:text-slate-300 text-base sm:text-lg">
-                        Here is your summarised performance breakdown.
-                    </p>
-                </div>
-
-                <!-- Score Summary Cards -->
-                <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
-                    <div class="p-4 rounded-xl bg-[#EBF3FF] dark:bg-[#0066FF]/15 border-2 border-[#B8D4FF] dark:border-[#0066FF]/40 text-center">
-                        <div class="text-xs text-[#0052CC] dark:text-[#80B3FF] font-bold uppercase mb-1">Score</div>
-                        <div id="final-score-fraction" class="text-2xl sm:text-3xl font-bold text-[#0066FF] dark:text-[#66A3FF]">0/10</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/70 border-2 border-slate-200 dark:border-slate-700 text-center">
-                        <div class="text-xs text-slate-600 dark:text-slate-400 font-bold uppercase mb-1">Accuracy</div>
-                        <div id="final-accuracy" class="text-2xl sm:text-3xl font-bold text-[#0F172A] dark:text-white">0%</div>
-                    </div>
-                    <div class="p-4 rounded-xl bg-[#FFF1E8] dark:bg-[#FF6000]/15 border-2 border-[#FFD1B5] dark:border-[#FF6000]/40 text-center">
-                        <div class="text-xs text-[#993900] dark:text-[#FFB380] font-bold uppercase mb-1">Grade</div>
-                        <div id="final-grade" class="text-2xl sm:text-3xl font-bold text-[#FF6000]">A</div>
-                    </div>
-                </div>
-
-                <!-- Category Breakdown Section -->
-                <div class="mb-8">
-                    <h3 class="text-xs uppercase tracking-wider text-[#0066FF] dark:text-[#66A3FF] font-bold mb-3">
-                        Topic Breakdown
-                    </h3>
-                    <div id="category-breakdown-list" class="space-y-3">
-                        <!-- Category bars populated dynamically -->
-                    </div>
-                </div>
-
-                <!-- Missed Questions Review (if any) -->
-                <div id="review-section" class="mb-8 hidden">
-                    <h3 class="text-xs uppercase tracking-wider text-[#FF6000] font-bold mb-3">
-                        Review Missed Concepts
-                    </h3>
-                    <div id="missed-questions-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
-                        <!-- Missed items populated dynamically -->
-                    </div>
-                </div>
-
-                <!-- Restart Actions -->
-                <div class="flex flex-col sm:flex-row gap-3.5">
-                    <button id="retry-same-btn" class="flex-1 py-3.5 px-5 rounded-xl bg-[#0066FF] hover:bg-[#0052CC] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#0066FF]/20 flex items-center justify-center gap-2 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0066FF]/40">
-                        <i class="fa-solid fa-rotate-right"></i>
-                        <span>Play Same Category Again</span>
-                    </button>
-                    <button onclick="resetToHome()" class="flex-1 py-3.5 px-5 rounded-xl border-2 border-[#FF6000] text-[#CC4D00] dark:text-[#FF8533] hover:bg-[#FFF1E8] dark:hover:bg-[#FF6000]/15 font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FF6000]/30">
-                        <i class="fa-solid fa-sliders"></i>
-                        <span>Change Category / Settings</span>
-                    </button>
-                </div>
-            </section>
-
-        </div>
-    </main>
-
-    <!-- Minimal GitHub Pages Friendly Footer -->
-    <footer class="w-full border-t-2 border-slate-200 dark:border-slate-800/80 py-5 text-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>Mindera UK Foundation Tech Quiz // Ready for GitHub Pages</span>
-            <span>Edit <code class="px-1.5 py-0.5 rounded bg-[#EBF3FF] dark:bg-slate-800 text-[#0052CC] dark:text-[#66A3FF] font-mono text-xs font-bold">QUESTION_BANK</code> in source to add questions</span>
-        </div>
-    </footer>
-
-    <!-- Application Script & Question Bank -->
-    <script>
-        /**
-         * ============================================================================
-         * YEAR 9 (KS3) COMPUTING QUESTION BANK (64 Questions across 4 Core Topics)
-         * ============================================================================
-         * Written in UK English for Key Stage 3 (ages 13–14) students.
-         * Every quiz round draws 10 randomised questions from the selected pool.
-         */
-        const QUESTIONS_PER_ROUND = 10;
-
-        const QUESTION_BANK = [
-            // =========================================================================
-            // 1. HARDWARE & SYSTEMS (16 Questions)
-            // =========================================================================
-            {
-                id: 1,
-                category: "Hardware & Systems",
-                question: "Which component is known as the 'brain' of the computer because it fetches, decodes, and executes instructions?",
-                options: ["CPU (Central Processing Unit)", "Hard Disk Drive (HDD)", "RAM (Random Access Memory)", "Graphics Card (GPU)"],
-                answerIndex: 0,
-                explanation: "The CPU (Central Processing Unit) carries out billions of instructions every second using the fetch–decode–execute cycle."
-            },
-            {
-                id: 2,
-                category: "Hardware & Systems",
-                question: "What happens to the data stored in RAM when you switch off or unplug your computer?",
-                options: [
-                    "It is wiped clean because RAM is volatile memory",
-                    "It stays saved permanently on the motherboard",
-                    "It is automatically copied onto a DVD",
-                    "It moves into the CPU registers forever"
-                ],
-                answerIndex: 0,
-                explanation: "RAM is 'volatile' memory—it temporarily holds open programs and files while power is supplied, but loses its contents when switched off."
-            },
-            {
-                id: 3,
-                category: "Hardware & Systems",
-                question: "Which type of memory is non-volatile and stores the start-up instructions (BIOS/UEFI) needed when a computer first boots up?",
-                options: ["ROM (Read-Only Memory)", "RAM (Random Access Memory)", "CPU Cache", "Virtual Memory"],
-                answerIndex: 0,
-                explanation: "ROM is non-volatile memory that keeps its data even without power, making it ideal for storing essential boot-up instructions."
-            },
-            {
-                id: 4,
-                category: "Hardware & Systems",
-                question: "What does a CPU clock speed of 3.2 GHz mean?",
-                options: [
-                    "The CPU can carry out around 3.2 billion fetch–decode–execute cycles per second",
-                    "The computer has 3.2 gigabytes of hard drive storage",
-                    "The monitor refreshes 3.2 times every minute",
-                    "The battery will last for 3.2 hours"
-                ],
-                answerIndex: 0,
-                explanation: "Clock speed is measured in Hertz (cycles per second). 1 GHz equals 1 billion cycles per second, so 3.2 GHz is 3.2 billion cycles per second."
-            },
-            {
-                id: 5,
-                category: "Hardware & Systems",
-                question: "Which of these is an example of an OUTPUT device?",
-                options: ["3D Printer", "Microphone", "Barcode Scanner", "Webcam"],
-                answerIndex: 0,
-                explanation: "A 3D printer takes digital designs from the computer and outputs a physical object. Microphones, scanners, and webcams all send data into the computer."
-            },
-            {
-                id: 6,
-                category: "Hardware & Systems",
-                question: "Why do modern laptops usually use Solid State Drives (SSDs) instead of traditional Hard Disk Drives (HDDs)?",
-                options: [
-                    "SSDs have no moving parts, making them faster, quieter, and more durable",
-                    "SSDs use spinning magnetic platters",
-                    "HDDs cannot store photos or videos",
-                    "SSDs work without any electricity"
-                ],
-                answerIndex: 0,
-                explanation: "SSDs store data using flash memory chips with zero moving parts, so they boot up much faster and are less likely to break if knocked."
-            },
-            {
-                id: 7,
-                category: "Hardware & Systems",
-                question: "Computers represent all data using binary. What are the only two digits used in binary?",
-                options: ["0 and 1", "1 and 2", "0 and 9", "A and B"],
-                answerIndex: 0,
-                explanation: "Binary is a base-2 number system made up solely of 0s and 1s (bits), matching the 'off' and 'on' electrical switches inside a microchip."
-            },
-            {
-                id: 8,
-                category: "Hardware & Systems",
-                question: "How many bits make up 1 Byte of computer data?",
-                options: ["8 bits", "2 bits", "4 bits", "16 bits"],
-                answerIndex: 0,
-                explanation: "There are 8 bits in 1 Byte (and 4 bits in a nibble)—enough to represent 256 different values, such as a single keyboard character."
-            },
-            {
-                id: 9,
-                category: "Hardware & Systems",
-                question: "Put these data storage units in order from SMALLEST to LARGEST:",
-                options: [
-                    "Bit, Byte, Kilobyte, Megabyte, Gigabyte",
-                    "Byte, Bit, Megabyte, Kilobyte, Gigabyte",
-                    "Kilobyte, Bit, Byte, Gigabyte, Megabyte",
-                    "Bit, Kilobyte, Byte, Megabyte, Gigabyte"
-                ],
-                answerIndex: 0,
-                explanation: "A single bit (0 or 1) is the smallest unit, followed by a Byte (8 bits), Kilobyte (1,000 bytes), Megabyte (1,000 KB), and Gigabyte (1,000 MB)."
-            },
-            {
-                id: 10,
-                category: "Hardware & Systems",
-                question: "What is the denary (normal base-10) value of the 4-bit binary number 0101?",
-                options: ["5", "3", "6", "10"],
-                answerIndex: 0,
-                explanation: "Using the binary place values 8, 4, 2, 1: 0101 has a 1 in the '4' column and a 1 in the '1' column. 4 + 1 = 5!"
-            },
-            {
-                id: 11,
-                category: "Hardware & Systems",
-                question: "What is the denary (normal base-10) value of the 8-bit binary number 00001100?",
-                options: ["12", "6", "24", "10"],
-                answerIndex: 0,
-                explanation: "Looking at the rightmost four columns (8, 4, 2, 1), 00001100 has 1s in the '8' and '4' columns: 8 + 4 = 12."
-            },
-            {
-                id: 12,
-                category: "Hardware & Systems",
-                question: "What is the result of adding the two binary numbers 0011 + 0001?",
-                options: ["0100", "0012", "0020", "0101"],
-                answerIndex: 0,
-                explanation: "In denary, 0011 is 3 and 0001 is 1. 3 + 1 = 4, which is written in binary as 0100 (using binary carry rules: 1 + 1 = 10 in binary)."
-            },
-            {
-                id: 13,
-                category: "Hardware & Systems",
-                question: "How does a computer store text characters such as 'A', 'b', or '?' in binary?",
-                options: [
-                    "By using a character set like ASCII or Unicode that assigns each character a unique binary code",
-                    "By taking a tiny photograph of every letter you type",
-                    "By saving each letter as an MP3 sound clip",
-                    "By converting letters into Roman numerals first"
-                ],
-                answerIndex: 0,
-                explanation: "Character sets like ASCII and Unicode map every letter, number, and symbol to a unique binary number so computers can store and share text."
-            },
-            {
-                id: 14,
-                category: "Hardware & Systems",
-                question: "What is a 'pixel' in a digital bitmap image?",
-                options: [
-                    "The smallest single square of colour that makes up a digital image",
-                    "A cable that connects a monitor to a graphics card",
-                    "A type of antivirus software for photographs",
-                    "The frame rate of a video game"
-                ],
-                answerIndex: 0,
-                explanation: "Bitmap images are grids of tiny dots called pixels ('picture elements'). Each pixel's colour is stored as a binary number."
-            },
-            {
-                id: 15,
-                category: "Hardware & Systems",
-                question: "What happens to a bitmap image if you increase its 'colour depth' (bits per pixel)?",
-                options: [
-                    "More colours can be represented, and the file size increases",
-                    "The image turns completely black and white",
-                    "The file size shrinks to zero bytes",
-                    "The image loses half of its pixels"
-                ],
-                answerIndex: 0,
-                explanation: "Higher colour depth gives each pixel more bits (e.g., 24-bit True Colour allows over 16 million colours), improving quality while increasing file size."
-            },
-            {
-                id: 16,
-                category: "Hardware & Systems",
-                question: "Which type of software manages the computer's hardware, memory, files, and user interface (for example, Windows, macOS, or Linux)?",
-                options: ["Operating System", "Spreadsheet Software", "Web Browser", "Media Player"],
-                answerIndex: 0,
-                explanation: "An Operating System (OS) is essential system software that controls hardware resources and lets users run application programs."
-            },
-
-            // =========================================================================
-            // 2. NETWORKS & THE INTERNET (16 Questions)
-            // =========================================================================
-            {
-                id: 17,
-                category: "Networks & The Internet",
-                question: "What does LAN stand for when describing a network inside a single school or home?",
-                options: ["Local Area Network", "Large Aerial Network", "Linked Access Node", "Long Area Network"],
-                answerIndex: 0,
-                explanation: "A Local Area Network (LAN) connects computers and devices within one site or small geographical area, such as a school or home."
-            },
-            {
-                id: 18,
-                category: "Networks & The Internet",
-                question: "How does a WAN (Wide Area Network) differ from a LAN?",
-                options: [
-                    "A WAN covers a large geographical area, often connecting multiple LANs together",
-                    "A WAN only works inside a single bedroom",
-                    "A WAN cannot use fibre-optic cables",
-                    "A WAN does not allow devices to share data"
-                ],
-                answerIndex: 0,
-                explanation: "Wide Area Networks span cities, countries, or the globe—the Internet is the biggest example of a WAN."
-            },
-            {
-                id: 19,
-                category: "Networks & The Internet",
-                question: "Which network device connects your home LAN to the Internet and directs data packets between networks?",
-                options: ["Router", "Monitor", "Scanner", "Microphone"],
-                answerIndex: 0,
-                explanation: "A router forwards packets of data between your local home network and your Internet Service Provider (ISP)."
-            },
-            {
-                id: 20,
-                category: "Networks & The Internet",
-                question: "Inside a school computer room, what is the role of a network 'switch'?",
-                options: [
-                    "It connects wired devices on a LAN and sends data packets only to the intended device",
-                    "It turns off the electricity to the building at night",
-                    "It converts printed paper into PDF files",
-                    "It acts as a backup battery during a power cut"
-                ],
-                answerIndex: 0,
-                explanation: "A switch reads the destination MAC address on each data packet and forwards it directly to the exact computer on the LAN."
-            },
-            {
-                id: 21,
-                category: "Networks & The Internet",
-                question: "What is the purpose of an IP (Internet Protocol) address on a network?",
-                options: [
-                    "To give every connected device an address so data packets know where to go",
-                    "To measure how bright your computer screen is",
-                    "To block pop-up adverts automatically",
-                    "To increase the size of your hard drive"
-                ],
-                answerIndex: 0,
-                explanation: "Just like a house postal address ensures letters reach your front door, an IP address identifies devices so data reaches the right destination."
-            },
-            {
-                id: 22,
-                category: "Networks & The Internet",
-                question: "How is a MAC address different from an IP address?",
-                options: [
-                    "A MAC address is permanently built into a device's network hardware, whereas an IP address can change when you join different networks",
-                    "Only Apple Mac computers have a MAC address",
-                    "A MAC address is chosen by the user every morning",
-                    "An IP address is printed on the outside of a USB stick"
-                ],
-                answerIndex: 0,
-                explanation: "Every Network Interface Card (NIC) has a unique, permanent Media Access Control (MAC) address assigned at the factory."
-            },
-            {
-                id: 23,
-                category: "Networks & The Internet",
-                question: "What does DNS (Domain Name System) do when you type a web address like 'bbc.co.uk' into your browser?",
-                options: [
-                    "It translates the human-friendly domain name into the website's numerical IP address",
-                    "It scans your computer for viruses before opening the page",
-                    "It translates English web pages into Welsh",
-                    "It compresses all images on the page into ZIP files"
-                ],
-                answerIndex: 0,
-                explanation: "DNS works like the Internet's phonebook, looking up easy-to-remember domain names and returning their matching IP addresses."
-            },
-            {
-                id: 24,
-                category: "Networks & The Internet",
-                question: "What does the extra 'S' in HTTPS stand for when you visit an online shop or banking site?",
-                options: ["Secure", "Speedy", "Simple", "Social"],
-                answerIndex: 0,
-                explanation: "HTTPS (Hypertext Transfer Protocol Secure) encrypts data sent between your web browser and the server so outsiders cannot read it."
-            },
-            {
-                id: 25,
-                category: "Networks & The Internet",
-                question: "Why are large files broken into small 'data packets' before travelling across the Internet?",
-                options: [
-                    "Small packets can travel independently along the fastest routes and be reassembled at the destination",
-                    "Because cables are too narrow for whole words to fit inside",
-                    "To delete half of the file so it arrives sooner",
-                    "Because routers only work on Tuesdays"
-                ],
-                answerIndex: 0,
-                explanation: "Packet switching splits data into numbered chunks; if one route is busy, packets can take another path and reassemble in order at the end."
-            },
-            {
-                id: 26,
-                category: "Networks & The Internet",
-                question: "If a school's Internet connection has 'high bandwidth', what does that mean?",
-                options: [
-                    "More data can be downloaded or streamed at the same time without buffering",
-                    "The Wi-Fi router is physically wider than a desk",
-                    "Computers use twice as much electricity",
-                    "Only one student can log in at a time"
-                ],
-                answerIndex: 0,
-                explanation: "Bandwidth is the maximum amount of data that can travel over a connection per second—like having extra lanes on a motorway."
-            },
-            {
-                id: 27,
-                category: "Networks & The Internet",
-                question: "Which type of network cable transmits data at ultra-high speeds using pulses of light?",
-                options: ["Fibre-optic cable", "Copper telephone wire", "HDMI cable", "Power kettle lead"],
-                answerIndex: 0,
-                explanation: "Fibre-optic cables use pulses of light through thin glass or plastic strands, offering huge bandwidth over long distances without electrical interference."
-            },
-            {
-                id: 28,
-                category: "Networks & The Internet",
-                question: "What is one major advantage of using wired Ethernet cables rather than Wi-Fi for a desktop computer room?",
-                options: [
-                    "Faster, more reliable connection with less interference",
-                    "Students can carry their desktop PCs around the playground",
-                    "Ethernet cables need no switches or routers",
-                    "Wi-Fi cannot connect to the World Wide Web"
-                ],
-                answerIndex: 0,
-                explanation: "Wired Ethernet provides higher speeds, lower latency, and better security because signals aren't broadcast through the air."
-            },
-            {
-                id: 29,
-                category: "Networks & The Internet",
-                question: "In a 'Star' network topology, how are all the computers connected?",
-                options: [
-                    "Each computer connects directly to a central switch or hub",
-                    "All computers are chained together in a single straight line",
-                    "Every computer connects directly to every other computer",
-                    "Computers only connect via satellites in space"
-                ],
-                answerIndex: 0,
-                explanation: "In a star topology, every device has its own cable to a central switch—if one cable breaks, the rest of the network keeps working."
-            },
-            {
-                id: 30,
-                category: "Networks & The Internet",
-                question: "What is the main difference between the Internet and the World Wide Web (WWW)?",
-                options: [
-                    "The Internet is the global network of hardware and cables; the Web is the collection of websites running on it",
-                    "They are two identical names for Google Chrome",
-                    "The Web works without any network connection",
-                    "The Internet only contains text, whereas the Web only contains emails"
-                ],
-                answerIndex: 0,
-                explanation: "The Internet is the physical infrastructure of connected networks worldwide, while the World Wide Web is the service of web pages accessed over it."
-            },
-            {
-                id: 31,
-                category: "Networks & The Internet",
-                question: "What does 'cloud storage' mean when you save your schoolwork to OneDrive or Google Drive?",
-                options: [
-                    "Your files are saved on remote servers accessed over the Internet rather than only on your local device",
-                    "Your files are beamed into rain clouds above your school",
-                    "Your files are stored inside your monitor screen",
-                    "Your files can never be accessed from another computer"
-                ],
-                answerIndex: 0,
-                explanation: "Cloud storage stores data in large remote data centres, allowing you to access and share your work from any device with Internet access."
-            },
-            {
-                id: 32,
-                category: "Networks & The Internet",
-                question: "What does URL stand for?",
-                options: [
-                    "Uniform Resource Locator",
-                    "Universal Router Link",
-                    "United Radio Line",
-                    "User Registration Log"
-                ],
-                answerIndex: 0,
-                explanation: "A URL (Uniform Resource Locator) is the full web address used to locate a specific resource or page on the World Wide Web."
-            },
-
-            // =========================================================================
-            // 3. ONLINE SAFETY & CYBERSECURITY (16 Questions)
-            // =========================================================================
-            {
-                id: 33,
-                category: "Online Safety & Cybersecurity",
-                question: "You receive an urgent email claiming your gaming account will be suspended unless you click a link and enter your password. What is this attack called?",
-                options: ["Phishing", "Defragmenting", "Rendering", "Overclocking"],
-                answerIndex: 0,
-                explanation: "Phishing uses fake emails or messages pretending to be from trusted organisations to trick people into revealing passwords or bank details."
-            },
-            {
-                id: 34,
-                category: "Online Safety & Cybersecurity",
-                question: "What is 'social engineering' in cybersecurity?",
-                options: [
-                    "Manipulating or tricking people into giving away confidential information or security access",
-                    "Building new social media apps in Python",
-                    "Repairing broken fibre-optic cables",
-                    "Designing ergonomic computer chairs"
-                ],
-                answerIndex: 0,
-                explanation: "Social engineering targets human trust rather than technical flaws—for example, impersonating IT support to ask for a user's password."
-            },
-            {
-                id: 35,
-                category: "Online Safety & Cybersecurity",
-                question: "Why is enabling Two-Factor Authentication (2FA) an effective way to protect your online accounts?",
-                options: [
-                    "Even if someone guesses your password, they still need a second verification code from your phone to log in",
-                    "It lets you log in without ever creating a password",
-                    "It makes your Wi-Fi download speed twice as fast",
-                    "It automatically deletes all your browser history"
-                ],
-                answerIndex: 0,
-                explanation: "2FA combines something you know (your password) with something you have (a one-time code on your phone), blocking unauthorised logins."
-            },
-            {
-                id: 36,
-                category: "Online Safety & Cybersecurity",
-                question: "Which of these is the STRONGEST password?",
-                options: ["Purple!Tiger#92Rocket", "password123", "qwerty2026", "football"],
-                answerIndex: 0,
-                explanation: "Strong passwords are long (12+ characters) and combine uppercase and lowercase letters, numbers, and symbols instead of predictable words."
-            },
-            {
-                id: 37,
-                category: "Online Safety & Cybersecurity",
-                question: "What is a 'brute-force attack'?",
-                options: [
-                    "Using automated software to try thousands or millions of password combinations until the right one works",
-                    "Physically hitting a computer tower with a hammer",
-                    "Sending a polite email asking for a password",
-                    "Unplugging a router from the wall socket"
-                ],
-                answerIndex: 0,
-                explanation: "Brute-force attacks rapidly guess passwords using dictionaries and character combinations—which is why long, complex passwords are vital."
-            },
-            {
-                id: 38,
-                category: "Online Safety & Cybersecurity",
-                question: "What type of malware locks or encrypts a victim's files and demands payment to unlock them?",
-                options: ["Ransomware", "Adware", "Firmware", "Shareware"],
-                answerIndex: 0,
-                explanation: "Ransomware scrambles your files and demands a ransom payment—keeping regular offline backups is the best defence."
-            },
-            {
-                id: 39,
-                category: "Online Safety & Cybersecurity",
-                question: "How does a 'Trojan' malware program trick users into installing it?",
-                options: [
-                    "It disguises itself as a legitimate, useful program such as a free game or software update",
-                    "It spreads only through dusty keyboards",
-                    "It flashes a bright red warning banner saying 'I am a virus'",
-                    "It arrives inside a cardboard box in the post"
-                ],
-                answerIndex: 0,
-                explanation: "Named after the wooden horse of Troy, a Trojan hides malicious code inside software that appears harmless or helpful."
-            },
-            {
-                id: 40,
-                category: "Online Safety & Cybersecurity",
-                question: "What does 'spyware' do if it secretly infects a computer or smartphone?",
-                options: [
-                    "It covertly monitors user activity, such as keystrokes or browsing habits, and sends data to an attacker",
-                    "It speeds up the CPU cooling fans",
-                    "It organises your desktop icons alphabetically",
-                    "It blocks all spam emails automatically"
-                ],
-                answerIndex: 0,
-                explanation: "Spyware secretly gathers personal information (like passwords or credit card numbers entered on a keyboard) without the user's knowledge."
-            },
-            {
-                id: 41,
-                category: "Online Safety & Cybersecurity",
-                question: "What is the primary job of a 'firewall' on a home router or school network?",
-                options: [
-                    "To monitor incoming and outgoing network traffic and block unauthorised connections",
-                    "To cool down the computer if it overheats",
-                    "To back up photos to a USB flash drive",
-                    "To charge wireless mice and keyboards"
-                ],
-                answerIndex: 0,
-                explanation: "A firewall acts as a security barrier between a trusted internal network and the untrusted Internet, filtering data packets using security rules."
-            },
-            {
-                id: 42,
-                category: "Online Safety & Cybersecurity",
-                question: "What does 'encryption' do to a message before it is sent across the Internet?",
-                options: [
-                    "Scrambles plaintext into unreadable ciphertext so only someone with the right key can read it",
-                    "Translates the message from English into French",
-                    "Deletes the message before the recipient sees it",
-                    "Changes the text colour to neon green"
-                ],
-                answerIndex: 0,
-                explanation: "Encryption protects confidentiality: even if data is intercepted on a public Wi-Fi network, it looks like random characters without the decryption key."
-            },
-            {
-                id: 43,
-                category: "Online Safety & Cybersecurity",
-                question: "In a simple Caesar cipher with a shift of +1, how would the word 'CAT' be encrypted?",
-                options: ["DBU", "BZS", "TAC", "CAT"],
-                answerIndex: 0,
-                explanation: "Shifting each letter forward by 1 place in the alphabet turns C → D, A → B, and T → U, giving 'DBU'."
-            },
-            {
-                id: 44,
-                category: "Online Safety & Cybersecurity",
-                question: "What is your 'digital footprint'?",
-                options: [
-                    "The trail of data, posts, comments, and activity you leave behind whenever you use the Internet",
-                    "The mark left by a laptop on a wooden desk",
-                    "A fingerprint scanner used to unlock a tablet",
-                    "The total capacity of your smartphone's storage"
-                ],
-                answerIndex: 0,
-                explanation: "Everything you post, like, or search online contributes to your digital footprint, which can be seen by future employers or universities."
-            },
-            {
-                id: 45,
-                category: "Online Safety & Cybersecurity",
-                question: "Why should you check the privacy settings on your social media accounts?",
-                options: [
-                    "To control who can view your personal posts, photos, and location information",
-                    "To increase your mobile phone's battery capacity",
-                    "To turn off Wi-Fi on nearby devices",
-                    "To make videos load in 8K resolution"
-                ],
-                answerIndex: 0,
-                explanation: "Setting accounts to private and limiting location sharing helps protect your personal safety and prevents strangers from gathering your details."
-            },
-            {
-                id: 46,
-                category: "Online Safety & Cybersecurity",
-                question: "Under UK Copyright law, can you freely copy any image you find on a search engine and publish it as your own?",
-                options: [
-                    "No—most images are protected by copyright unless the creator has given permission or used a Creative Commons licence",
-                    "Yes, anything found on the Internet belongs to everyone automatically",
-                    "Yes, as long as you resize the image slightly",
-                    "No, images can never be downloaded from the web"
-                ],
-                answerIndex: 0,
-                explanation: "Creators automatically own copyright over their original work. Always look for Creative Commons licences or ask permission before reusing media."
-            },
-            {
-                id: 47,
-                category: "Online Safety & Cybersecurity",
-                question: "What is the safest way to verify whether a shocking story on social media is 'fake news' (misinformation)?",
-                options: [
-                    "Cross-check the story across several reputable, established news sources and check the date and author",
-                    "Share it immediately with all your friends before checking",
-                    "Believe it if it has lots of exclamation marks and capital letters",
-                    "Only trust stories written in Comic Sans font"
-                ],
-                answerIndex: 0,
-                explanation: "Checking multiple reliable sources, examining the website's URL, and looking for evidence helps you spot misinformation and manipulated media."
-            },
-            {
-                id: 48,
-                category: "Online Safety & Cybersecurity",
-                question: "Why is it important to keep your operating system and apps regularly updated?",
-                options: [
-                    "Updates often include vital security patches that fix newly discovered vulnerabilities",
-                    "Updates turn a laptop into a desktop computer",
-                    "Updates permanently erase all your saved homework",
-                    "Updates stop your monitor from using electricity"
-                ],
-                answerIndex: 0,
-                explanation: "Software updates patch security loopholes that hackers might otherwise exploit to install malware."
-            },
-
-            // =========================================================================
-            // 4. PROGRAMMING & CS (16 Questions)
-            // =========================================================================
-            {
-                id: 49,
-                category: "Programming & CS",
-                question: "What is an 'algorithm' in Computer Science?",
-                options: [
-                    "A clear, step-by-step set of instructions designed to solve a problem or complete a task",
-                    "A brand of high-speed gaming keyboard",
-                    "A virus that spreads through USB flash drives",
-                    "A broken line of code that crashes a program"
-                ],
-                answerIndex: 0,
-                explanation: "An algorithm is a precise step-by-step plan—like a recipe—that can be followed to solve a problem."
-            },
-            {
-                id: 50,
-                category: "Programming & CS",
-                question: "In computational thinking, what does 'decomposition' mean?",
-                options: [
-                    "Breaking a large, complex problem down into smaller, easier-to-manage sub-problems",
-                    "Deleting old Python files from your hard drive",
-                    "Combining ten different programs into one giant file",
-                    "Turning off the computer when a bug appears"
-                ],
-                answerIndex: 0,
-                explanation: "Decomposition makes big projects manageable—for example, splitting a game into movement, scoring, enemies, and sound effects."
-            },
-            {
-                id: 51,
-                category: "Programming & CS",
-                question: "In computational thinking, what is 'abstraction'?",
-                options: [
-                    "Removing unnecessary details so you can focus only on the important information needed to solve a problem",
-                    "Painting colourful artwork using a graphics tablet",
-                    "Writing every single line of code twice",
-                    "Converting binary numbers into hexadecimal"
-                ],
-                answerIndex: 0,
-                explanation: "Abstraction hides unnecessary complexity—just like the London Underground map shows station connections clearly without every twist and turn of the streets above."
-            },
-            {
-                id: 52,
-                category: "Programming & CS",
-                question: "In a standard flowchart, which shape is used to represent a DECISION (such as a Yes/No question)?",
-                options: ["Diamond", "Oval", "Rectangle", "Circle"],
-                answerIndex: 0,
-                explanation: "Flowcharts use ovals for Start/Stop, rectangles for processes, parallelograms for Input/Output, and diamonds for decisions."
-            },
-            {
-                id: 53,
-                category: "Programming & CS",
-                question: "In programming, what is a 'variable'?",
-                options: [
-                    "A named location in memory used to store a value that can change while a program runs",
-                    "A screen cable that connects to a classroom projector",
-                    "A syntax mistake that stops Python from running",
-                    "A power switch on the back of a PC"
-                ],
-                answerIndex: 0,
-                explanation: "Variables act like labelled boxes in memory (such as `score = 0`) that store data your program can read and update."
-            },
-            {
-                id: 54,
-                category: "Programming & CS",
-                question: "How is a 'constant' different from a variable in a program?",
-                options: [
-                    "A constant's value is set once and stays fixed throughout the program, whereas a variable's value can change",
-                    "A constant can only store negative numbers",
-                    "A variable is written in English, while a constant is written in French",
-                    "Constants are deleted before the program starts"
-                ],
-                answerIndex: 0,
-                explanation: "Constants are used for fixed values that shouldn't accidentally change while the program runs, such as `PI = 3.14159` or `MAX_LIVES = 3`."
-            },
-            {
-                id: 55,
-                category: "Programming & CS",
-                question: "Which data type is best for storing whether a player has unlocked a secret level (`True` or `False`)?",
-                options: ["Boolean", "String", "Integer", "Float"],
-                answerIndex: 0,
-                explanation: "A Boolean data type only holds one of two values: `True` or `False`."
-            },
-            {
-                id: 56,
-                category: "Programming & CS",
-                question: "Which data type would you use in Python to store a user's postcode, such as `'PE28 4AB'`?",
-                options: ["String", "Integer", "Boolean", "Float"],
-                answerIndex: 0,
-                explanation: "A String stores a sequence of text characters—including letters, spaces, and digits—enclosed in quotation marks."
-            },
-            {
-                id: 57,
-                category: "Programming & CS",
-                question: "Which data type represents a whole number without a decimal point, such as `42` or `-7`?",
-                options: ["Integer", "Float (Real)", "String", "Boolean"],
-                answerIndex: 0,
-                explanation: "Integers are whole numbers, whereas numbers with a decimal point (like `3.5`) are stored as floats (real numbers)."
-            },
-            {
-                id: 58,
-                category: "Programming & CS",
-                question: "What are the three fundamental programming constructs used to control the flow of a program?",
-                options: [
-                    "Sequence, Selection, and Iteration",
-                    "Input, Monitor, and Printer",
-                    "Hardware, Software, and Firmware",
-                    "Keyboard, Mouse, and Trackpad"
-                ],
-                answerIndex: 0,
-                explanation: "All structured programs are built from Sequence (running instructions in order), Selection (making decisions), and Iteration (repeating instructions)."
-            },
-            {
-                id: 59,
-                category: "Programming & CS",
-                question: "In Python, what do `if`, `elif`, and `else` statements control?",
-                options: [
-                    "Selection (choosing which block of code runs based on a condition)",
-                    "Iteration (repeating the same code 50 times)",
-                    "Shutting down the computer's power supply",
-                    "Changing the brightness of the monitor"
-                ],
-                answerIndex: 0,
-                explanation: "Selection allows a program to branch down different paths depending on whether a condition evaluates to `True` or `False`."
-            },
-            {
-                id: 60,
-                category: "Programming & CS",
-                question: "When would a programmer choose a `for` loop instead of a `while` loop?",
-                options: [
-                    "When they already know the exact number of times the loop should repeat (count-controlled)",
-                    "When they never want the code inside the loop to run",
-                    "When they want to turn off the keyboard",
-                    "When they are only checking one `if` condition"
-                ],
-                answerIndex: 0,
-                explanation: "A `for` loop is count-controlled (e.g., repeating 10 times), whereas a `while` loop is condition-controlled (repeating until a condition changes)."
-            },
-            {
-                id: 61,
-                category: "Programming & CS",
-                question: "In Python, if a list is defined as `colours = ['red', 'blue', 'green']`, what does `colours[0]` return?",
-                options: ["'red'", "'blue'", "'green'", "An error"],
-                answerIndex: 0,
-                explanation: "Python lists (arrays) use zero-based indexing, so index `0` refers to the very first item in the list: `'red'`."
-            },
-            {
-                id: 62,
-                category: "Programming & CS",
-                question: "For an `AND` logic gate with two inputs (A and B), when is the output `1` (True)?",
-                options: [
-                    "Only when BOTH input A and input B are 1",
-                    "Whenever at least one input is 1",
-                    "Only when both inputs are 0",
-                    "Never—an AND gate always outputs 0"
-                ],
-                answerIndex: 0,
-                explanation: "An AND gate requires all inputs to be `1` (True) to output `1`; if either input is `0`, the output is `0`."
-            },
-            {
-                id: 63,
-                category: "Programming & CS",
-                question: "You forget a closing bracket `)` in your Python code and the program refuses to run. What kind of error is this?",
-                options: ["Syntax error", "Logic error", "Hardware fault", "Wi-Fi drop"],
-                answerIndex: 0,
-                explanation: "A syntax error occurs when code breaks the grammar or punctuation rules of the programming language, such as missing brackets or colons."
-            },
-            {
-                id: 64,
-                category: "Programming & CS",
-                question: "Your Python program runs without crashing, but it uses `+` instead of `*` when calculating the area of a rectangle, giving the wrong answer. What type of error is this?",
-                options: ["Logic error", "Syntax error", "Power failure", "Printer error"],
-                answerIndex: 0,
-                explanation: "A logic error happens when code is grammatically valid and runs without crashing, but produces an unintended or incorrect result."
-            }
-        ];
-
-        /**
-         * Category Metadata for UI rendering
-         */
-        const CATEGORIES = [
-            { id: "All", label: "All Topics", icon: "fa-layer-group", desc: "Full Year 9 mix" },
-            { id: "Hardware & Systems", label: "Hardware & Systems", icon: "fa-microchip", desc: "CPU, RAM, Storage & Binary" },
-            { id: "Networks & The Internet", label: "Networks & Internet", icon: "fa-network-wired", desc: "LAN, WAN, Routers & DNS" },
-            { id: "Online Safety & Cybersecurity", label: "Online Safety", icon: "fa-shield-halved", desc: "Phishing, 2FA & Encryption" },
-            { id: "Programming & CS", label: "Programming", icon: "fa-code", desc: "Algorithms, Loops & Logic" }
-        ];
-
-        /**
-         * Application State
-         */
-        let state = {
-            selectedCategory: "All",
-            activeQuestions: [],
-            currentIndex: 0,
-            score: 0,
-            answeredCurrent: false,
-            userHistory: [] // tracks { question, selectedText, correctText, isCorrect }
-        };
-
-        // DOM References
-        const startScreen = document.getElementById("start-screen");
-        const quizScreen = document.getElementById("quiz-screen");
-        const resultsScreen = document.getElementById("results-screen");
-        const headerScoreBadge = document.getElementById("header-score-badge");
-        const liveScoreEl = document.getElementById("live-score");
-
-        /**
-         * Initialize Theme (defaults to crisp high-contrast light mode unless user toggled dark)
-         */
-        function initTheme() {
-            const htmlEl = document.documentElement;
-            const themeIcon = document.getElementById("theme-icon");
-            const savedTheme = localStorage.getItem("mindera-techquiz-theme");
-
-            const applyTheme = (isDark) => {
-                if (isDark) {
-                    htmlEl.classList.add("dark");
-                    themeIcon.className = "fa-solid fa-sun text-[#FF6000]";
-                } else {
-                    htmlEl.classList.remove("dark");
-                    themeIcon.className = "fa-solid fa-moon text-[#0066FF]";
-                }
-            };
-
-            applyTheme(savedTheme === "dark");
-
-            document.getElementById("theme-toggle").addEventListener("click", () => {
-                const willBeDark = !htmlEl.classList.contains("dark");
-                applyTheme(willBeDark);
-                localStorage.setItem("mindera-techquiz-theme", willBeDark ? "dark" : "light");
-            });
-        }
-
-        /**
-         * Fisher-Yates Shuffle Utility
-         */
-        function shuffleArray(array) {
-            const arr = [...array];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        /**
-         * Render Category Selection Cards on Start Screen
-         */
-        function renderCategoryCards() {
-            const grid = document.getElementById("category-grid");
-            const bankBadge = document.getElementById("bank-count-badge");
-            if (bankBadge) {
-                bankBadge.textContent = `${QUESTION_BANK.length} KS3 Questions Ready`;
-            }
-
-            grid.innerHTML = "";
-
-            CATEGORIES.forEach((cat) => {
-                const count = cat.id === "All"
-                    ? QUESTION_BANK.length
-                    : QUESTION_BANK.filter((q) => q.category === cat.id).length;
-
-                const isSelected = state.selectedCategory === cat.id;
-
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = `p-4 rounded-xl border-2 text-left transition-all flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] ${
-                    isSelected
-                        ? "border-[#0066FF] bg-[#EBF3FF] dark:bg-[#0066FF]/20 ring-2 ring-[#0066FF]/25"
-                        : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/40 hover:border-[#0066FF]/60 dark:hover:border-slate-600"
-                }`;
-
-                btn.innerHTML = `
-                    <div class="flex items-center justify-between w-full mb-2">
-                        <div class="w-9 h-9 rounded-lg flex items-center justify-center ${
-                            isSelected
-                                ? "bg-[#0066FF] text-white"
-                                : "bg-[#FFF1E8] dark:bg-slate-800 text-[#FF6000]"
-                        }">
-                            <i class="fa-solid ${cat.icon} text-sm"></i>
-                        </div>
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
-                            isSelected
-                                ? "bg-[#FF6000] text-white"
-                                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
-                        }">${count} Qs</span>
-                    </div>
-                    <div>
-                        <div class="font-bold text-sm sm:text-base text-[#0F172A] dark:text-white">${cat.label}</div>
-                        <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${cat.desc}</div>
-                    </div>
-                `;
-
-                btn.addEventListener("click", () => {
-                    state.selectedCategory = cat.id;
-                    renderCategoryCards();
-                    updateActivePoolCount();
-                });
-
-                grid.appendChild(btn);
-            });
-        }
-
-        /**
-         * Update Pool Counter on Start Screen
-         */
-        function updateActivePoolCount() {
-            const pool = state.selectedCategory === "All"
-                ? QUESTION_BANK
-                : QUESTION_BANK.filter((q) => q.category === state.selectedCategory);
-            const poolCountEl = document.getElementById("active-pool-count");
-            if (poolCountEl) {
-                poolCountEl.textContent = pool.length;
-            }
-        }
-
-        /**
-         * Start a New 10-Question Quiz Round
-         */
-        function startQuiz() {
-            const pool = state.selectedCategory === "All"
-                ? QUESTION_BANK
-                : QUESTION_BANK.filter((q) => q.category === state.selectedCategory);
-
-            const shuffledPool = shuffleArray(pool);
-            const limit = Math.min(QUESTIONS_PER_ROUND, shuffledPool.length);
-
-            // Shuffle answer options per question while preserving the correct answer text
-            state.activeQuestions = shuffledPool.slice(0, limit).map((q) => {
-                const correctText = q.options[q.answerIndex];
-                const shuffledOptions = shuffleArray(q.options);
-                return {
-                    ...q,
-                    shuffledOptions,
-                    correctOptionIndex: shuffledOptions.indexOf(correctText),
-                    correctText
-                };
-            });
-
-            state.currentIndex = 0;
-            state.score = 0;
-            state.answeredCurrent = false;
-            state.userHistory = [];
-
-            // Switch views
-            startScreen.classList.add("hidden");
-            resultsScreen.classList.add("hidden");
-            quizScreen.classList.remove("hidden");
-            headerScoreBadge.classList.remove("hidden");
-            headerScoreBadge.classList.add("flex");
-            liveScoreEl.textContent = "0";
-
-            renderQuestion();
-        }
-
-        /**
-         * Render Current Question & Options
-         */
-        function renderQuestion() {
-            const q = state.activeQuestions[state.currentIndex];
-            const total = state.activeQuestions.length;
-            state.answeredCurrent = false;
-
-            // Update header & progress bar
-            document.getElementById("question-category-badge").textContent = q.category;
-            document.getElementById("current-q-num").textContent = state.currentIndex + 1;
-            document.getElementById("total-q-num").textContent = total;
-            document.getElementById("progress-bar").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
-
-            // Render question prompt
-            document.getElementById("question-text").textContent = q.question;
-
-            // Hide feedback & next button
-            const feedbackBox = document.getElementById("feedback-box");
-            feedbackBox.classList.add("hidden");
-            const nextBtn = document.getElementById("next-btn");
-            nextBtn.classList.add("hidden");
-            nextBtn.classList.remove("inline-flex");
-
-            // Render option buttons
-            const optionsContainer = document.getElementById("options-container");
-            optionsContainer.innerHTML = "";
-            const letters = ["A", "B", "C", "D"];
-
-            q.shuffledOptions.forEach((optionText, idx) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "option-btn w-full p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800/50 hover:border-[#0066FF] dark:hover:border-[#0066FF] hover:bg-[#EBF3FF]/60 dark:hover:bg-[#0066FF]/15 text-left flex items-center gap-3.5 transition-all group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]";
-
-                btn.innerHTML = `
-                    <span class="option-letter w-9 h-9 rounded-lg bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 group-hover:border-[#0066FF] group-hover:bg-[#0066FF] group-hover:text-white flex items-center justify-center text-sm font-bold text-[#0F172A] dark:text-slate-200 shrink-0 transition-colors">
-                        ${letters[idx]}
-                    </span>
-                    <span class="text-sm sm:text-base font-bold text-[#0F172A] dark:text-slate-100 leading-snug flex-1">
-                        ${escapeHTML(optionText)}
-                    </span>
-                    <span class="option-status-icon text-lg shrink-0"></span>
-                `;
-
-                btn.addEventListener("click", () => handleAnswerSelection(idx));
-                optionsContainer.appendChild(btn);
-            });
-        }
-
-        /**
-         * Handle User Selecting an Answer
-         */
-        function handleAnswerSelection(selectedIndex) {
-            if (state.answeredCurrent) return;
-            state.answeredCurrent = true;
-
-            const q = state.activeQuestions[state.currentIndex];
-            const isCorrect = selectedIndex === q.correctOptionIndex;
-
-            if (isCorrect) {
-                state.score++;
-                liveScoreEl.textContent = state.score;
-            }
-
-            state.userHistory.push({
-                question: q.question,
-                category: q.category,
-                selectedText: q.shuffledOptions[selectedIndex],
-                correctText: q.correctText,
-                explanation: q.explanation,
-                isCorrect
-            });
-
-            // Style option buttons to lock & reveal answer
-            const optionButtons = document.querySelectorAll(".option-btn");
-            optionButtons.forEach((btn, idx) => {
-                btn.disabled = true;
-                btn.classList.remove("hover:border-[#0066FF]", "dark:hover:border-[#0066FF]", "hover:bg-[#EBF3FF]/60", "dark:hover:bg-[#0066FF]/15", "group");
-
-                const letterBadge = btn.querySelector(".option-letter");
-                const statusIcon = btn.querySelector(".option-status-icon");
-
-                if (idx === q.correctOptionIndex) {
-                    btn.className = "option-btn w-full p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 text-left flex items-center gap-3.5 transition-all";
-                    letterBadge.className = "option-letter w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shrink-0";
-                    statusIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>';
-                } else if (idx === selectedIndex && !isCorrect) {
-                    btn.className = "option-btn w-full p-4 rounded-xl border-2 border-rose-600 bg-rose-50 dark:bg-rose-950/50 text-left flex items-center gap-3.5 transition-all";
-                    letterBadge.className = "option-letter w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center text-sm font-bold shrink-0";
-                    statusIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400"></i>';
-                } else {
-                    btn.classList.add("opacity-50");
-                }
-            });
-
-            // Populate & Show Feedback Box
-            const feedbackBox = document.getElementById("feedback-box");
-            const feedbackIcon = document.getElementById("feedback-icon");
-            const feedbackTitle = document.getElementById("feedback-title");
-            const feedbackExplanation = document.getElementById("feedback-explanation");
-
-            feedbackBox.classList.remove("hidden");
-            if (isCorrect) {
-                feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-xl border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50/90 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100";
-                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400"></i>';
-                feedbackTitle.textContent = "Correct!";
-            } else {
-                feedbackBox.className = "mt-6 p-4 sm:p-5 rounded-xl border-2 border-rose-300 dark:border-rose-800 bg-rose-50/90 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100";
-                feedbackIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400"></i>';
-                feedbackTitle.textContent = `Not quite — Correct answer: ${q.correctText}`;
-            }
-            feedbackExplanation.textContent = q.explanation;
-
-            // Show Next / Results Button
-            const nextBtn = document.getElementById("next-btn");
-            const nextBtnText = document.getElementById("next-btn-text");
-            const isLast = state.currentIndex === state.activeQuestions.length - 1;
-            nextBtnText.textContent = isLast ? "View Final Results" : "Next Question";
-            nextBtn.classList.remove("hidden");
-            nextBtn.classList.add("inline-flex");
-        }
-
-        /**
-         * Advance to Next Question or Show Results
-         */
-        function handleNextStep() {
-            if (state.currentIndex < state.activeQuestions.length - 1) {
-                state.currentIndex++;
-                renderQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        /**
-         * Render Final Diagnostic Results Screen
-         */
-        function showResults() {
-            quizScreen.classList.add("hidden");
-            resultsScreen.classList.remove("hidden");
-
-            const total = state.activeQuestions.length;
-            const accuracy = Math.round((state.score / total) * 100);
-
-            document.getElementById("final-score-fraction").textContent = `${state.score}/${total}`;
-            document.getElementById("final-accuracy").textContent = `${accuracy}%`;
-
-            // Determine Rank & Grade
-            let grade = "C";
-            let rankMsg = "Good effort! Review the topics below and try another 10-question round.";
-            if (accuracy >= 90) {
-                grade = "A*";
-                rankMsg = "Outstanding! You have mastered these Year 9 Computer Science concepts.";
-            } else if (accuracy >= 75) {
-                grade = "A";
-                rankMsg = "Brilliant work! Strong computing knowledge across the board.";
-            } else if (accuracy >= 60) {
-                grade = "B";
-                rankMsg = "Well done! A solid score with just a few areas left to polish.";
-            }
-            document.getElementById("final-grade").textContent = grade;
-            document.getElementById("result-rank-message").textContent = rankMsg;
-
-            // Build Category Breakdown
-            const catMap = {};
-            state.userHistory.forEach((item) => {
-                if (!catMap[item.category]) {
-                    catMap[item.category] = { correct: 0, total: 0 };
-                }
-                catMap[item.category].total++;
-                if (item.isCorrect) catMap[item.category].correct++;
-            });
-
-            const breakdownList = document.getElementById("category-breakdown-list");
-            breakdownList.innerHTML = "";
-            Object.entries(catMap).forEach(([catName, stats]) => {
-                const pct = Math.round((stats.correct / stats.total) * 100);
-                const row = document.createElement("div");
-                row.className = "p-4 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-800";
-                row.innerHTML = `
-                    <div class="flex justify-between text-sm font-bold mb-2">
-                        <span class="text-[#0F172A] dark:text-slate-100">${catName}</span>
-                        <span class="text-[#0066FF] dark:text-[#66A3FF]">${stats.correct}/${stats.total} (${pct}%)</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#0066FF] to-[#FF6000] rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-                    </div>
-                `;
-                breakdownList.appendChild(row);
-            });
-
-            // Build Missed Questions Review
-            const missed = state.userHistory.filter((h) => !h.isCorrect);
-            const reviewSection = document.getElementById("review-section");
-            const missedList = document.getElementById("missed-questions-list");
-
-            if (missed.length > 0) {
-                reviewSection.classList.remove("hidden");
-                missedList.innerHTML = "";
-                missed.forEach((item) => {
-                    const card = document.createElement("div");
-                    card.className = "p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border-2 border-rose-200 dark:border-rose-900/50 text-sm";
-                    card.innerHTML = `
-                        <div class="font-bold text-[#0F172A] dark:text-slate-100 mb-1.5">${escapeHTML(item.question)}</div>
-                        <div class="text-xs sm:text-sm text-rose-700 dark:text-rose-400 font-bold mb-1">Your answer: ${escapeHTML(item.selectedText)}</div>
-                        <div class="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 font-bold mb-1.5">Correct answer: ${escapeHTML(item.correctText)}</div>
-                        <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHTML(item.explanation)}</div>
-                    `;
-                    missedList.appendChild(card);
-                });
-            } else {
-                reviewSection.classList.add("hidden");
-            }
-        }
-
-        /**
-         * Return to Home / Category Configuration Screen
-         */
-        function resetToHome() {
-            quizScreen.classList.add("hidden");
-            resultsScreen.classList.add("hidden");
-            startScreen.classList.remove("hidden");
-            headerScoreBadge.classList.add("hidden");
-            headerScoreBadge.classList.remove("flex");
-        }
-
-        /**
-         * Escape HTML characters in option strings (so tags/symbols render safely)
-         */
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        /**
-         * Keyboard Shortcuts (1-4 or A-D to answer, Enter/Space to advance or start)
-         */
-        document.addEventListener("keydown", (e) => {
-            if (!startScreen.classList.contains("hidden")) {
-                if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") {
-                    e.preventDefault();
-                    startQuiz();
-                }
-                return;
-            }
-
-            if (quizScreen.classList.contains("hidden")) return;
-
-            const key = e.key.toUpperCase();
-            const keyMap = { "1": 0, "A": 0, "2": 1, "B": 1, "3": 2, "C": 2, "4": 3, "D": 3 };
-
-            if (!state.answeredCurrent && key in keyMap) {
-                const idx = keyMap[key];
-                const q = state.activeQuestions[state.currentIndex];
-                if (idx < q.shuffledOptions.length) {
-                    handleAnswerSelection(idx);
-                }
-            } else if (state.answeredCurrent && (e.key === "Enter" || e.key === " ")) {
-                e.preventDefault();
-                handleNextStep();
-            }
+            <div class="review-exp">${item.explanation}</div>
+          `;
+          reviewList.appendChild(el);
         });
+      } else {
+        reviewSection.classList.add("hidden");
+      }
+    }
 
-        // Bootstrap App
-        document.addEventListener("DOMContentLoaded", () => {
-            initTheme();
-            renderCategoryCards();
-            updateActivePoolCount();
+    /**
+     * ============================================================================
+     * EVENT LISTENERS & KEYBOARD NAVIGATION
+     * ============================================================================
+     */
+    startQuizBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", advanceQuiz);
 
-            document.getElementById("start-quiz-btn").addEventListener("click", startQuiz);
-            document.getElementById("next-btn").addEventListener("click", handleNextStep);
-            document.getElementById("retry-same-btn").addEventListener("click", startQuiz);
-        });
-    </script>
+    document.getElementById("quit-btn").addEventListener("click", () => {
+      showScreen(startScreen);
+    });
+
+    document.getElementById("home-link").addEventListener("click", () => {
+      showScreen(startScreen);
+    });
+
+    document.getElementById("retry-same-btn").addEventListener("click", startQuiz);
+
+    document.getElementById("change-topic-btn").addEventListener("click", () => {
+      showScreen(startScreen);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (quizScreen.classList.contains("hidden")) {
+        if (e.key === "Enter" && !startScreen.classList.contains("hidden")) {
+          startQuiz();
+        }
+        return;
+      }
+
+      const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+      const lower = e.key.toLowerCase();
+      if (lower in keyMap && !state.answered) {
+        const idx = keyMap[lower];
+        const q = state.questions[state.currentIndex];
+        if (q && idx < q.shuffledOptions.length) {
+          handleAnswer(idx);
+        }
+      } else if (e.key === "Enter" && state.answered && !nextBtn.disabled) {
+        advanceQuiz();
+      }
+    });
+
+    // Initialise Application
+    initTheme();
+    renderCategories();
+  </script>
 </body>
 </html>
